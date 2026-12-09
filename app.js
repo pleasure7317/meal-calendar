@@ -3527,20 +3527,56 @@ function renderXmasScatter() {
     layer.id = 'xmasScatter';
     layer.className = 'xmas-scatter';
     layer.setAttribute('aria-hidden', 'true');
-    const N = 360;  // 한 화면에 30개 정도
+    const N = 360;  // 한 화면에 30개 정도 (자리가 없으면 그만큼 덜 놓임)
+    const GAP = 16; // 장식마다 둘레에 두는 보이지 않는 여유 공간(px)
     const order = Array.from({ length: 12 }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
-    let html = '';
+    const items = [];
     for (let i = 0; i < N; i++) {
-        // 세로는 구간마다 하나씩(골고루), 그 안에서 위치·가로·크기·각도는 무작위
-        const yPct = (i + 0.15 + Math.random() * 0.7) / N;
-        const x = 2 + Math.random() * 90;
+        const el = document.createElement('img');
+        el.src = `xmas/deco-${order[i % 12]}.png`;
+        el.alt = '';
         const size = 16 + Math.round(Math.random() * 12);
-        const rot = Math.round((Math.random() - 0.5) * 50);
-        const op = (0.32 + Math.random() * 0.16).toFixed(2);
-        html += `<img src="xmas/deco-${order[i % 12]}.png" alt="" style="top:calc(175px + (100% - 240px) * ${yPct.toFixed(4)});left:${x.toFixed(1)}%;width:${size}px;opacity:${op};--rot:${rot}deg;animation-delay:${(Math.random() * 4).toFixed(2)}s">`;
+        el.style.cssText = `width:${size}px;opacity:${(0.32 + Math.random() * 0.16).toFixed(2)};--rot:${Math.round((Math.random() - 0.5) * 50)}deg;animation-delay:${(Math.random() * 4).toFixed(2)}s`;
+        items.push({ el, size });
+        layer.appendChild(el);
     }
-    layer.innerHTML = html;
     document.body.appendChild(layer);
+
+    // 서로 일정 거리 이상 떨어지게 자리 잡기 (가까우면 다른 자리를 다시 뽑음)
+    const place = () => {
+        const W = layer.clientWidth, H = layer.clientHeight;
+        const top0 = 175, top1 = Math.max(top0 + 100, H - 60);
+        const placed = [];
+        for (const it of items) {
+            const r = it.size / 2;
+            let ok = null;
+            for (let t = 0; t < 40 && !ok; t++) {
+                const x = 6 + r + Math.random() * (W - 12 - it.size);
+                const y = top0 + r + Math.random() * (top1 - top0 - it.size);
+                if (placed.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + r + GAP)) ok = { x, y, r };
+            }
+            if (ok) {
+                placed.push(ok);
+                it.el.style.display = '';
+                it.el.style.left = (ok.x - r) + 'px';
+                it.el.style.top = (ok.y - r) + 'px';
+            } else {
+                it.el.style.display = 'none';
+            }
+        }
+    };
+    place();
+    // 사진이 불러와지며 페이지가 길어지거나 화면 폭이 바뀌면 다시 배치
+    let lastW = layer.clientWidth, lastH = layer.clientHeight, timer = null;
+    if (window.ResizeObserver) {
+        new ResizeObserver(() => {
+            const w = layer.clientWidth, h = layer.clientHeight;
+            if (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < 150) return;
+            lastW = w; lastH = h;
+            clearTimeout(timer);
+            timer = setTimeout(place, 300);
+        }).observe(layer);
+    }
 }
 
 // 트리·반짝이는 모두 카드 뒤 배경 층에 — 기존 카드 위치는 그대로
