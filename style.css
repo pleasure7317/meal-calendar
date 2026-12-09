@@ -3046,13 +3046,50 @@ body.xmas .weather-section { padding-top: 8px; }
 }
 .xmas-sleigh svg, .xmas-deer svg { display: block; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.22)); }
 .xmas-rein { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-/* 달리는 다리: 0.3초 주기로 앞뒤 크게 */
-.xmas-deer .sl-leg { transform-box: fill-box; transform-origin: 50% 0; animation: xmasGallop 0.3s linear infinite; }
-.xmas-deer .sl-leg.front-near, .xmas-deer .sl-leg.back-far { animation-delay: -0.15s; }
-@keyframes xmasGallop {
-    0%   { transform: rotate(30deg); }
-    50%  { transform: rotate(-28deg); }
-    100% { transform: rotate(30deg); }
+/* 달리는 다리 (갤럽): 허벅지는 엉덩이에서, 정강이는 무릎에서 회전
+   앞다리는 앞으로 뻗었다 디디고 접어 올림 / 뒷다리는 밀어 차고 무릎을 앞으로 접어 당김 */
+.xmas-deer .sl-leg, .xmas-deer .sl-shin { transform-origin: 0 0; }
+.xmas-deer .sl-leg.front-near, .xmas-deer .sl-leg.front-far { animation: xmasFrontThigh 0.36s linear infinite; }
+.xmas-deer .sl-shin.front-near, .xmas-deer .sl-shin.front-far { animation: xmasFrontShin 0.36s linear infinite; }
+.xmas-deer .sl-leg.back-near, .xmas-deer .sl-leg.back-far { animation: xmasBackThigh 0.36s linear infinite; }
+.xmas-deer .sl-shin.back-near, .xmas-deer .sl-shin.back-far { animation: xmasBackShin 0.36s linear infinite; }
+/* 같은 쪽 앞·뒤, 먼 쪽·가까운 쪽이 살짝 어긋나게 (네 발이 따로 닿는 리듬) */
+.xmas-deer .front-far { animation-delay: -0.04s !important; }
+.xmas-deer .back-near { animation-delay: -0.18s !important; }
+.xmas-deer .back-far  { animation-delay: -0.22s !important; }
+@keyframes xmasFrontThigh {
+    0%   { transform: rotate(-42deg); }
+    30%  { transform: rotate(-8deg); }
+    50%  { transform: rotate(28deg); }
+    70%  { transform: rotate(18deg); }
+    100% { transform: rotate(-42deg); }
+}
+@keyframes xmasFrontShin {
+    0%   { transform: rotate(-12deg); }
+    30%  { transform: rotate(0deg); }
+    50%  { transform: rotate(8deg); }
+    70%  { transform: rotate(95deg); }
+    85%  { transform: rotate(60deg); }
+    100% { transform: rotate(-12deg); }
+}
+@keyframes xmasBackThigh {
+    0%   { transform: rotate(-30deg); }
+    35%  { transform: rotate(10deg); }
+    55%  { transform: rotate(38deg); }
+    75%  { transform: rotate(10deg); }
+    100% { transform: rotate(-30deg); }
+}
+@keyframes xmasBackShin {
+    0%   { transform: rotate(10deg); }
+    35%  { transform: rotate(-5deg); }
+    55%  { transform: rotate(-20deg); }
+    75%  { transform: rotate(-70deg); }
+    100% { transform: rotate(10deg); }
+}
+.xmas-deer .sl-tail { transform-origin: 133px 41px; animation: xmasTail 0.36s ease-in-out infinite; }
+@keyframes xmasTail {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-18deg); }
 }
 .xmas-deer .sl-nose-glow { animation: xmasNoseGlow 1.1s ease-in-out infinite; }
 @keyframes xmasNoseGlow {
@@ -3155,5 +3192,5 @@ body.xmas .weather-section { padding-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
     .xl-bulb, .xt-light, .xt-star, .xt-glow { animation: none; }
     .xmas-sparkles span { animation: none; opacity: 0.5; }
-    .sl-leg, .sl-nose-glow, .sl-spray { animation: none; }
+    .sl-leg, .sl-shin, .sl-tail, .sl-nose-glow, .sl-spray { animation: none !important; }
 }
