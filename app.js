@@ -3420,48 +3420,70 @@ function xmasTreeSvg(w, h, seed) {
         <path class="xt-star" d="M50 8 L53 15.5 L61 16 L55 21 L57 29 L50 24.5 L43 29 L45 21 L39 16 L47 15.5 Z" fill="#ffd96b"/>
     </svg>`;
 }
-const XMAS_SLEIGH_SVG = `<svg viewBox="0 0 170 64" width="150" height="56">
-  <g class="sl-trail" fill="#ffe9a8">
-    <circle cx="6" cy="40" r="1.4"/><circle cx="14" cy="35" r="1"/><circle cx="20" cy="44" r="1.2"/><circle cx="11" cy="48" r="0.8"/>
-  </g>
-  <!-- 고삐 -->
-  <path d="M84 30 Q104 34 124 31" fill="none" stroke="#e0b44c" stroke-width="1.3"/>
-  <!-- 선물 자루 -->
-  <path d="M34 30 Q30 12 44 10 Q56 9 54 28 Z" fill="#7b5236"/>
-  <path d="M42 10 Q44 6 48 9" fill="none" stroke="#c9a15a" stroke-width="1.4"/>
-  <!-- 산타 -->
-  <ellipse cx="64" cy="26" rx="10" ry="9" fill="#d7322f"/>
-  <circle cx="68" cy="14" r="5.4" fill="#ffd2a8"/>
-  <path d="M63 15 Q68 25 74 15 Q72 21 68 22 Q64 21 63 15 Z" fill="#ffffff"/>
-  <path d="M62 11 Q66 2 76 6 L73 11 Z" fill="#d7322f"/>
-  <circle cx="77" cy="6.5" r="2" fill="#ffffff"/>
-  <rect x="61.5" y="10.4" width="12.5" height="2.6" rx="1.3" fill="#ffffff"/>
-  <path d="M72 24 Q80 24 84 29" fill="none" stroke="#d7322f" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="84.5" cy="29.5" r="2" fill="#2b2b2b"/>
-  <!-- 썰매 -->
-  <path d="M30 30 L86 30 Q92 30 90 38 L86 44 L38 44 Q28 44 30 36 Z" fill="#c62828"/>
-  <path d="M32 33 L87 33" stroke="#f2c85b" stroke-width="1.6"/>
-  <path d="M44 44 L42 51 M76 44 L78 51" stroke="#d9a93f" stroke-width="2"/>
-  <path d="M26 51 L84 51 Q94 51 94 45" fill="none" stroke="#e8bb4a" stroke-width="2.4" stroke-linecap="round"/>
-  <!-- 루돌프 -->
-  <g class="sl-deer">
-    <path d="M126 22 Q128 14 124 9 M126 15 L121 13 M134 19 Q138 11 136 6 M135 13 L140 11" fill="none" stroke="#6d4c37" stroke-width="1.6" stroke-linecap="round"/>
-    <ellipse cx="128" cy="34" rx="15" ry="7.5" fill="#a87650"/>
-    <path d="M138 31 Q142 22 146 20 L150 24 Q146 28 142 34 Z" fill="#a87650"/>
-    <ellipse cx="150" cy="22" rx="7" ry="5" fill="#b9845b"/>
-    <circle cx="149" cy="20" r="1" fill="#2b2b2b"/>
-    <circle class="sl-nose" cx="157" cy="23" r="2.6" fill="#ff3b3b"/>
-    <path d="M114 32 L110 29" stroke="#a87650" stroke-width="3" stroke-linecap="round"/>
-    <g stroke="#8a5d3e" stroke-width="2.6" stroke-linecap="round">
-      <path class="sl-leg a" d="M118 39 L113 48"/>
-      <path class="sl-leg b" d="M123 40 L121 50"/>
-      <path class="sl-leg a" d="M135 40 L141 48"/>
-      <path class="sl-leg b" d="M139 39 L146 46"/>
-    </g>
-    <path d="M118 30 Q124 36 132 31" fill="none" stroke="#c62828" stroke-width="2.2"/>
-    <circle cx="125" cy="34" r="1.5" fill="#f2c85b"/>
-  </g>
-</svg>`;
+// 직접 그린 산타 썰매 + 루돌프 (오른쪽으로 달림)
+const XMAS_SLEIGH_SVG = `<svg viewBox="0 0 200 80" width="170" height="68" overflow="visible"> <defs> <linearGradient id="slBody" x1="0" x2="0" y1="0" y2="1"> <stop offset="0" stop-color="#ef4b45"/><stop offset="1" stop-color="#a61d1d"/> </linearGradient> <linearGradient id="slCoat" x1="0" x2="1" y1="0" y2="1"> <stop offset="0" stop-color="#f05a4f"/><stop offset="1" stop-color="#b3221f"/> </linearGradient> <linearGradient id="slFur" x1="0" x2="0" y1="0" y2="1"> <stop offset="0" stop-color="#b9875c"/><stop offset="1" stop-color="#8a5e3c"/> </linearGradient> <linearGradient id="slGold" x1="0" x2="1"> <stop offset="0" stop-color="#f7d774"/><stop offset="1" stop-color="#d49a2a"/> </linearGradient> <radialGradient id="slNoseGlow"><stop offset="0" stop-color="#ff5a5a" stop-opacity="0.9"/><stop offset="1" stop-color="#ff5a5a" stop-opacity="0"/></radialGradient> </defs> <!-- 눈보라 (썰매 뒤) --> <g class="sl-spray" fill="#ffffff"> <circle cx="4" cy="72" r="2.2"/><circle cx="-3" cy="68" r="1.6"/><circle cx="-8" cy="74" r="1.3"/><circle cx="1" cy="64" r="1.1"/><circle cx="-12" cy="70" r="0.9"/> </g> <!-- 선물 자루 --> <path d="M17 46 Q11 22 27 17 Q40 13 44 30 L42 48 Z" fill="#7a5236"/> <path d="M20 44 Q17 28 26 22" fill="none" stroke="#5e3d27" stroke-width="1.2" opacity="0.7"/> <rect x="25" y="11" width="9" height="8" rx="1.2" fill="#3e8e5e"/><path d="M29.5 11 V19 M25 15 H34" stroke="#f7d774" stroke-width="1.2"/> <rect x="33" y="14" width="7" height="6" rx="1" fill="#4a7bd1"/><path d="M36.5 14 V20" stroke="#fff" stroke-width="1"/> <!-- 산타 --> <g class="sl-santa"> <!-- 몸 (코트) --> <path d="M40 58 Q37 34 54 29 Q70 26 75 40 L77 58 Z" fill="url(#slCoat)"/> <path d="M58 30 L60 58" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/> <rect x="41" y="47" width="36" height="5" rx="1.5" fill="#2b2b2b"/> <rect x="56" y="46.2" width="7" height="6.6" rx="1.2" fill="none" stroke="url(#slGold)" stroke-width="1.6"/> <!-- 팔 + 장갑 (고삐 잡음) --> <path d="M68 35 Q80 37 90 42" fill="none" stroke="#c9302b" stroke-width="7" stroke-linecap="round"/> <path d="M86 40.5 L89 42.2" stroke="#ffffff" stroke-width="7.6" stroke-linecap="butt"/> <circle cx="93" cy="43" r="4" fill="#2f2f2f"/> <!-- 얼굴 --> <circle cx="61" cy="20" r="7.6" fill="#ffd3ac"/> <circle cx="66.5" cy="22" r="2" fill="#ff9e9e" opacity="0.7"/> <path d="M62.4 17.6 Q63.6 16.6 64.8 17.6" fill="none" stroke="#3a2a22" stroke-width="1.1" stroke-linecap="round"/> <circle cx="68.4" cy="20.4" r="1.9" fill="#f6a98c"/> <!-- 수염 + 콧수염 --> <path d="M53 20 Q52 31 59 36 Q63 38 67 35 Q72 31 70 23 Q66 27 61 26 Q56 25 53 20 Z" fill="#ffffff"/> <path d="M55 29 Q57 31 59 30 M60 33 Q62 34 64 32" fill="none" stroke="#e6e9ee" stroke-width="1"/> <ellipse cx="65" cy="23.6" rx="3.6" ry="1.9" fill="#ffffff"/> <ellipse cx="70" cy="23.2" rx="2.6" ry="1.6" fill="#ffffff"/> <!-- 모자 (뒤로 휘날림) --> <path d="M53 14 Q54 4 64 5 Q70 6 71 13 Z" fill="#d7322f"/> <path class="sl-hat" d="M56 8 Q48 2 41 7 L44 10 Q50 7 56 11 Z" fill="#c62b28"/> <circle class="sl-hat" cx="40.5" cy="8.5" r="3.2" fill="#ffffff"/> <rect x="51.5" y="12.2" width="21" height="4.6" rx="2.3" fill="#ffffff"/> </g> <!-- 썰매 --> <path d="M10 34 Q6 30 9 26 Q13 22 17 27 Q19 30 18 34 L20 56 Q22 62 30 62 L92 62 Q104 62 108 52 Q110 46 115 46 Q121 46 120 52 Q119 56 115 56" fill="none" stroke="url(#slGold)" stroke-width="2.2" stroke-linecap="round"/> <path d="M12 34 Q11 62 32 64 L92 64 Q106 64 110 52 Q112 47 116 48 Q118 50 114 54 Q108 66 92 66 L30 66 Q12 66 10 46 Z" fill="url(#slBody)"/> <path d="M18 56 Q40 60 60 56 Q80 52 104 57" fill="none" stroke="#f7d774" stroke-width="1.4" opacity="0.9"/> <path d="M30 60 q4 -5 8 0 q4 5 8 0" fill="none" stroke="#f7d774" stroke-width="1.1"/> <!-- 러너 --> <path d="M26 66 L24 75 M58 66 L58 75 M90 66 L92 75" stroke="url(#slGold)" stroke-width="2.2" stroke-linecap="round"/> <path d="M6 72 Q4 76 10 76 L108 76 Q120 76 122 68 Q123 62 117 62 Q113 63 115 67" fill="none" stroke="url(#slGold)" stroke-width="2.8" stroke-linecap="round"/> <!-- 고삐 --> <path d="M95 43 Q118 50 142 45" fill="none" stroke="#7a4a2a" stroke-width="1.3"/> <path d="M95 43 Q118 50 142 45" fill="none" stroke="#f7d774" stroke-width="0.6" stroke-dasharray="1.5 3"/> <!-- 루돌프 --> <g class="sl-deer"> <!-- 뒷다리 (안쪽) --> <g transform="translate(140 54)"><g class="sl-leg back-far"><path d="M0 0 L-3 10 L1 20" fill="none" stroke="#7d5436" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-1.6" y="19" width="4.6" height="3" rx="0.8" fill="#3a2a20"/></g></g> <g transform="translate(171 54)"><g class="sl-leg front-far"><path d="M0 0 L2 10 L0 20" fill="none" stroke="#7d5436" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.2" y="19" width="4.6" height="3" rx="0.8" fill="#3a2a20"/></g></g> <!-- 몸통 --> <path d="M132 47 Q130 36 145 35 L168 35 Q181 35 181 46 Q181 56 168 56 L145 56 Q132 56 132 47 Z" fill="url(#slFur)"/> <ellipse cx="157" cy="53" rx="14" ry="3" fill="#d9b48c" opacity="0.85"/> <!-- 꼬리 --> <path d="M133 42 Q126 38 128 34 Q132 36 134 40 Z" fill="#f3e6d6"/> <!-- 목 + 머리 --> <path d="M168 40 Q172 28 180 22 L188 27 Q182 34 179 46 Z" fill="url(#slFur)"/> <path d="M181 21 Q185 18 190 21 L197 25 Q199 28 195 30 L186 30 Q180 28 181 21 Z" fill="#b9875c"/> <path d="M190 27 Q194 29 197 27" fill="none" stroke="#7d5436" stroke-width="0.8"/> <path d="M179 19 Q174 15 175 22 Q177 23 180 21 Z" fill="#a0704a"/> <circle cx="186" cy="22.6" r="1.4" fill="#2a1c14"/><circle cx="186.4" cy="22.1" r="0.45" fill="#fff"/> <!-- 뿔 --> <g fill="none" stroke="#6b4a33" stroke-width="1.7" stroke-linecap="round"> <path d="M182 19 Q178 11 181 3"/><path d="M180.4 12 L175 9"/><path d="M180.6 7 L177 3.5"/> <path d="M185 19 Q190 12 189 5"/><path d="M188.6 12 L194 9.5"/><path d="M189.2 8 L193 4"/> </g> <!-- 빨간 코 --> <circle class="sl-nose-glow" cx="198" cy="25.5" r="7" fill="url(#slNoseGlow)"/> <circle class="sl-nose" cx="198" cy="25.5" r="2.8" fill="#ff3434"/> <circle cx="197.2" cy="24.6" r="0.8" fill="#ffd0d0"/> <!-- 굴레 + 방울 --> <path d="M172 34 Q176 42 181 44" fill="none" stroke="#c62828" stroke-width="3" stroke-linecap="round"/> <circle cx="176" cy="41" r="2" fill="url(#slGold)"/><circle cx="179.5" cy="43.2" r="1.8" fill="url(#slGold)"/> <path d="M143 38 Q156 46 170 38" fill="none" stroke="#c62828" stroke-width="2.4"/> <path d="M186 29 Q190 31 194 29" fill="none" stroke="#c62828" stroke-width="1.6"/> <!-- 앞쪽 다리 --> <g transform="translate(144 54)"><g class="sl-leg back-near"><path d="M0 0 L-4 10 L0 20" fill="none" stroke="#8a5e3c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="-2.4" y="19" width="4.8" height="3" rx="0.8" fill="#2e2018"/></g></g> <g transform="translate(167 54)"><g class="sl-leg front-near"><path d="M0 0 L3 10 L1 20" fill="none" stroke="#8a5e3c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="-1.4" y="19" width="4.8" height="3" rx="0.8" fill="#2e2018"/></g></g> </g> </svg>`;
+
+// 썰매가 눈 바닥 굴곡을 따라 달리게: 바닥 윗선 높이를 읽어 위치·기울기 계산
+function startSleighRide() {
+    const bg = document.getElementById('xmasBg');
+    const sl = bg && bg.querySelector('.xmas-sleigh');
+    const floor = bg && bg.querySelector('.xmas-snowfloor path');
+    if (!sl || !floor) return;
+
+    // 바닥 윗선(viewBox 400x40) x → y 표
+    const pts = [];
+    const total = floor.getTotalLength();
+    for (let l = 0; l <= total; l += 2) {
+        const p = floor.getPointAtLength(l);
+        if (pts.length && p.x < pts[pts.length - 1].x) break;
+        pts.push(p);
+        if (p.x >= 400) break;
+    }
+    const yAt = x => {
+        if (x <= pts[0].x) return pts[0].y;
+        for (let i = 1; i < pts.length; i++) {
+            if (pts[i].x >= x) {
+                const a = pts[i - 1], b = pts[i];
+                return a.y + (b.y - a.y) * ((x - a.x) / ((b.x - a.x) || 1));
+            }
+        }
+        return pts[pts.length - 1].y;
+    };
+
+    const W = 170, SC = W / 200;           // SVG 200 → 화면 170px
+    const BACK = 10 * SC, FRONT = 190 * SC; // 썰매 뒤 러너 / 루돌프 발굽
+    const GROUND = 76 * SC;                 // 러너 바닥선
+    const FLOOR_H = 26;                     // .xmas-snowfloor 높이
+    const RUN = 14000, REST = 3500;         // 달리는 시간 / 사라져 있는 시간
+    sl.style.transformOrigin = BACK + 'px ' + GROUND + 'px';
+
+    const place = (x) => {
+        const bw = bg.clientWidth, top = bg.clientHeight - FLOOR_H;
+        const ys = px => top + yAt(px / bw * 400) * FLOOR_H / 40;
+        const yb = ys(x + BACK), yf = ys(x + FRONT);
+        const ang = Math.atan2(yf - yb, FRONT - BACK);
+        sl.style.transform = `translate(${x}px, ${yb - GROUND + 2}px) rotate(${ang}rad)`;
+    };
+
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        place(bg.clientWidth * 0.3);
+        return;
+    }
+    const t0 = performance.now();
+    const frame = (now) => {
+        if (!sl.isConnected) return;
+        const c = (now - t0) % (RUN + REST);
+        if (c > RUN) {
+            sl.style.visibility = 'hidden';
+        } else {
+            sl.style.visibility = '';
+            const bw = bg.clientWidth;
+            place(-W - 24 + (c / RUN) * (bw + W + 48));
+        }
+        requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+}
 
 // 트리·반짝이는 모두 카드 뒤 배경 층에 — 기존 카드 위치는 그대로
 function renderXmasTrees() {
@@ -3579,6 +3601,7 @@ function setupXmas() {
         lightsTimer = setTimeout(renderXmasLights, 200);
     });
     renderXmasTrees();
+    startSleighRide();
 
     // 눈: 움직임 줄이기 설정이면 기본 꺼짐, ❄️ 버튼으로 끄고 켜기 (기억)
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -2229,6 +2229,25 @@ body::before {
 }
 .links-section .places-row { width: 100%; max-width: none; margin: 8px 0 0; }
 .links-section .places-row:first-child { margin-top: 0; }
+@media (max-width: 768px) {
+    .links-section {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    .links-section .places-row {
+        margin: 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        padding: 14px 4px 12px;
+        text-align: center;
+    }
+    .links-section .places-row-icon { font-size: 1.45rem; }
+    .links-section .places-row-title { flex: none; font-size: 0.8rem; white-space: nowrap; }
+    .links-section .places-row-count { font-size: 0.72rem; min-height: 1em; }
+    .links-section .places-row-arrow { display: none; }
+}
 .places-row-icon { font-size: 1.15rem; line-height: 1; }
 .places-row-title { flex: 1; font-size: 0.92rem; font-weight: 700; color: #37474f; }
 .places-row-count { font-size: 0.8rem; font-weight: 600; color: #1976d2; }
@@ -3000,38 +3019,38 @@ body.xmas .weather-section { padding-top: 8px; }
 .xs-item img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18)); }
 .xs-gift { width: 28px; margin-bottom: 1px; }
 .xs-snowman { width: 46px; }
-/* 산타 썰매: 왼쪽 밖 → 오른쪽 밖으로 달리고, 잠깐 쉬었다 다시 등장 */
+/* 산타 썰매: 위치·기울기는 JS가 눈 바닥 굴곡에 맞춰 매 프레임 계산 */
 .xmas-sleigh {
     position: absolute;
     left: 0;
-    bottom: 14px;
-    width: 150px;
-    animation: xmasSleighRun 15s linear infinite;
+    top: 0;
+    width: 170px;
     will-change: transform;
 }
-@keyframes xmasSleighRun {
-    0%   { transform: translateX(-170px); }
-    72%  { transform: translateX(calc(100vw + 20px)); }
-    100% { transform: translateX(calc(100vw + 20px)); }
+.xmas-sleigh svg { display: block; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.22)); }
+.xmas-sleigh-bob { animation: xmasBob 0.46s ease-in-out infinite; }
+.xmas-sleigh .sl-deer { animation: xmasDeerBob 0.46s ease-in-out infinite; }
+@keyframes xmasDeerBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
 }
-.xmas-sleigh-bob { animation: xmasBob 0.5s ease-in-out infinite; }
-.xmas-sleigh svg { display: block; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2)); }
-.xmas-sleigh .sl-leg { animation: xmasGallop 0.5s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
-.xmas-sleigh .sl-leg.b { animation-delay: -0.25s; }
+.xmas-sleigh .sl-leg { transform-box: fill-box; transform-origin: 50% 0; animation: xmasGallop 0.46s ease-in-out infinite; }
+.xmas-sleigh .sl-leg.front-near, .xmas-sleigh .sl-leg.back-far { animation-delay: -0.23s; }
 @keyframes xmasGallop {
-    0%, 100% { transform: rotate(14deg); }
-    50% { transform: rotate(-14deg); }
+    0%, 100% { transform: rotate(22deg); }
+    50% { transform: rotate(-20deg); }
 }
-.xmas-sleigh .sl-nose { animation: xmasNoseGlow 1.2s ease-in-out infinite; }
+.xmas-sleigh .sl-nose-glow { animation: xmasNoseGlow 1.1s ease-in-out infinite; }
 @keyframes xmasNoseGlow {
-    0%, 100% { filter: drop-shadow(0 0 3px #ff4646); opacity: 1; }
-    50% { filter: none; opacity: 0.75; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
 }
-.xmas-sleigh .sl-trail { animation: xmasTrail 0.8s ease-in-out infinite; }
-@keyframes xmasTrail {
-    0%, 100% { opacity: 0.9; }
-    50% { opacity: 0.2; }
+.xmas-sleigh .sl-spray { animation: xmasSpray 0.46s ease-out infinite; }
+@keyframes xmasSpray {
+    0% { opacity: 0.95; transform: translateX(0); }
+    100% { opacity: 0.1; transform: translateX(-6px); }
 }
+
 @keyframes xmasBob {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-2.5px); }
@@ -3119,6 +3138,5 @@ body.xmas .weather-section { padding-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
     .xl-bulb, .xt-light, .xt-star, .xt-glow { animation: none; }
     .xmas-sparkles span { animation: none; opacity: 0.5; }
-    .xmas-sleigh, .xmas-sleigh-bob, .sl-leg, .sl-nose, .sl-trail { animation: none; }
-    .xmas-sleigh { left: 30%; }
+    .xmas-sleigh-bob, .sl-deer, .sl-leg, .sl-nose-glow, .sl-spray { animation: none; }
 }
