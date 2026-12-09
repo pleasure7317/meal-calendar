@@ -3559,13 +3559,24 @@ function renderXmasScatter() {
                 if (placed.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + r + GAP)) ok = { x, y, r };
             }
             if (ok) {
-                placed.push(ok);
-                it.el.style.display = '';
+                placed.push({ ...ok, it });
                 it.el.style.left = (ok.x - it.size / 2) + 'px';
                 it.el.style.top = (ok.y - it.size * 0.6) + 'px';
             } else {
                 it.el.style.display = 'none';
             }
+        }
+        // 한 화면 안에서는 12종이 겹치지 않게: 위에서부터 순서대로 12종을 돌려 쓰고,
+        // 같은 장식이 다시 나오는 자리는 한 화면 높이 이상 떨어져 있어야 함 (아니면 숨김)
+        const VH = window.innerHeight || 800;
+        placed.sort((a, b) => a.y - b.y);
+        const kept = [];
+        for (const p of placed) {
+            const prev = kept[kept.length - 12];
+            if (prev && p.y - prev.y < VH + 40) { p.it.el.style.display = 'none'; continue; }
+            p.it.el.src = `xmas/deco-${order[kept.length % 12]}.png`;
+            p.it.el.style.display = '';
+            kept.push(p);
         }
     };
     place();
