@@ -3126,6 +3126,7 @@ body.xmas .weather-section { padding-top: 8px; }
     z-index: 3;
     height: auto;
     pointer-events: none;
+    opacity: 0.6;   /* 은은하게 반투명 */
     transform-origin: 50% 0;
     transform: rotate(var(--rot, 0deg));
     filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.18));
