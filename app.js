@@ -3550,7 +3550,7 @@ function renderXmasScatter() {
         // 페이지 길이와 상관없이 한 화면에 15개 정도로 (짧을 때 한곳에 몰려 보이지 않게)
         const allowed = Math.round((top1 - top0) / (window.innerHeight || 800) * 15);
         for (const [n, it] of items.entries()) {
-            const r = it.size / 2;
+            const r = it.size * 0.62;   // 세로로 긴 장식·기울기까지 감안한 반경
             if (n >= allowed) { it.el.style.display = 'none'; continue; }
             let ok = null;
             for (let t = 0; t < 40 && !ok; t++) {
@@ -3561,8 +3561,8 @@ function renderXmasScatter() {
             if (ok) {
                 placed.push(ok);
                 it.el.style.display = '';
-                it.el.style.left = (ok.x - r) + 'px';
-                it.el.style.top = (ok.y - r) + 'px';
+                it.el.style.left = (ok.x - it.size / 2) + 'px';
+                it.el.style.top = (ok.y - it.size * 0.6) + 'px';
             } else {
                 it.el.style.display = 'none';
             }
