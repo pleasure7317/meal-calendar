@@ -3519,57 +3519,28 @@ function startSleighRide() {
     requestAnimationFrame(frame);
 }
 
-// 카드 모서리에 걸친 크리스마스 장식 (카드 앞쪽, 작게) — 터치는 그대로 통과
+// 크리스마스 장식을 페이지 곳곳에 무작위로 (카드 앞, 작고 반투명, 터치는 통과)
 // deco: 1 트리 2 눈꽃 3 종 4 양말 5 리본볼 6 빨간볼 7 지팡이 8 초록볼 9 줄무늬볼 10 별 11 초록선물 12 빨간선물
-// 규칙적으로: 영어 구문 왼쪽 위 종 + 바로가기 3칸 위 가운데에 같은 크기 볼
-const XMAS_CORNERS = [
-    { sel: '.english-card', img: 3, size: 30, pos: 'top:-14px;left:-9px',              rot: -16 },
-    { sel: '#openMovies',   img: 8, size: 20, pos: 'top:-12px;left:calc(50% - 10px)', rot: 0 },
-    { sel: '#openPoems',    img: 6, size: 20, pos: 'top:-12px;left:calc(50% - 10px)', rot: 0 },
-    { sel: '#openPlaces',   img: 9, size: 20, pos: 'top:-12px;left:calc(50% - 10px)', rot: 0 },
-];
-
-// 어진이 카드 위쪽에 거는 전구 줄: 8번 처진 자리 중 가운데 3곳엔 장식, 나머지엔 작은 금빛 전구
-function renderXmasGarland() {
-    const host = document.querySelector('.gallery-container');
-    if (!host || host.querySelector('.xmas-garland')) return;
-    host.classList.add('xmas-has-corner');
-    const SEG = 8;
-    let wire = 'M0 1';
-    for (let k = 0; k < SEG; k++) {
-        const x0 = (k / SEG) * 100, x1 = ((k + 1) / SEG) * 100;
-        wire += ` Q${(x0 + x1) / 2} 13 ${x1} 1`;
+function renderXmasScatter() {
+    if (document.getElementById('xmasScatter')) return;
+    const layer = document.createElement('div');
+    layer.id = 'xmasScatter';
+    layer.className = 'xmas-scatter';
+    layer.setAttribute('aria-hidden', 'true');
+    const N = 24;
+    const order = Array.from({ length: 12 }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
+    let html = '';
+    for (let i = 0; i < N; i++) {
+        // 세로는 구간마다 하나씩(골고루), 그 안에서 위치·가로·크기·각도는 무작위
+        const yPct = (i + 0.15 + Math.random() * 0.7) / N;
+        const x = 2 + Math.random() * 90;
+        const size = 16 + Math.round(Math.random() * 12);
+        const rot = Math.round((Math.random() - 0.5) * 50);
+        const op = (0.32 + Math.random() * 0.16).toFixed(2);
+        html += `<img src="xmas/deco-${order[i % 12]}.png" alt="" style="top:calc(175px + (100% - 240px) * ${yPct.toFixed(4)});left:${x.toFixed(1)}%;width:${size}px;opacity:${op};--rot:${rot}deg;animation-delay:${(Math.random() * 4).toFixed(2)}s">`;
     }
-    const ornaments = { 3: 10, 4: 12, 5: 2 };   // 처진 자리 번호 → 장식 (별 · 빨간 선물 · 눈꽃)
-    let items = '';
-    for (let k = 0; k < SEG; k++) {
-        const left = ((k + 0.5) / SEG) * 100;
-        if (ornaments[k]) {
-            items += `<span class="xg-item" style="left:${left}%"><img src="xmas/deco-${ornaments[k]}.png" alt="" style="animation-delay:${(k * 0.4).toFixed(1)}s"></span>`;
-        } else {
-            items += `<span class="xg-bulb" style="left:${left}%;animation-delay:${(k * 0.27).toFixed(2)}s"></span>`;
-        }
-    }
-    const g = document.createElement('div');
-    g.className = 'xmas-garland';
-    g.setAttribute('aria-hidden', 'true');
-    g.innerHTML = `<svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="${wire}" fill="none" stroke="#5b544c" stroke-opacity="0.45" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>${items}`;
-    host.appendChild(g);
-}
-function renderXmasCorners() {
-    XMAS_CORNERS.forEach((d, i) => {
-        const host = document.querySelector(d.sel);
-        if (!host || host.querySelector(`.xmas-corner[data-i="${i}"]`)) return;
-        host.classList.add('xmas-has-corner');
-        const img = document.createElement('img');
-        img.className = 'xmas-corner' + (d.still ? ' still' : '');
-        img.dataset.i = i;
-        img.alt = '';
-        img.setAttribute('aria-hidden', 'true');
-        img.src = `xmas/deco-${d.img}.png`;
-        img.style.cssText = `${d.pos};width:${d.size}px;--rot:${d.rot}deg;animation-delay:${(i * 0.37).toFixed(2)}s`;
-        host.appendChild(img);
-    });
+    layer.innerHTML = html;
+    document.body.appendChild(layer);
 }
 
 // 트리·반짝이는 모두 카드 뒤 배경 층에 — 기존 카드 위치는 그대로
@@ -3692,8 +3663,7 @@ function setupXmas() {
         lightsTimer = setTimeout(renderXmasLights, 200);
     });
     renderXmasTrees();
-    renderXmasCorners();
-    renderXmasGarland();
+    renderXmasScatter();
     startSleighRide();
 
     // 눈: 움직임 줄이기 설정이면 기본 꺼짐, ❄️ 버튼으로 끄고 켜기 (기억)

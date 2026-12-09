@@ -3119,50 +3119,20 @@ body.xmas .weather-section { padding-top: 8px; }
     50% { transform: translateY(-2.5px); }
 }
 
-/* 카드 모서리에 걸친 장식 */
-.xmas-has-corner { position: relative; }
-.xmas-corner {
+/* 페이지 곳곳 무작위 장식 (카드 앞, 반투명) */
+.xmas-scatter {
     position: absolute;
-    z-index: 3;
-    height: auto;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 50;
+    overflow: hidden;
     pointer-events: none;
-    opacity: 0.6;   /* 은은하게 반투명 */
+}
+.xmas-scatter img {
+    position: absolute;
+    height: auto;
     transform-origin: 50% 0;
     transform: rotate(var(--rot, 0deg));
-    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.18));
-    animation: xmasHang 3.6s ease-in-out infinite;
-}
-.xmas-corner.still { animation: none; }
-
-/* 어진이 카드 위쪽 전구 줄 */
-.xmas-garland {
-    position: absolute;
-    top: -2px;
-    left: 14px;
-    right: 14px;
-    height: 14px;
-    z-index: 3;
-    pointer-events: none;
-}
-.xmas-garland svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.xg-item, .xg-bulb { position: absolute; top: 11px; transform: translateX(-50%); }
-.xg-item img {
-    display: block;
-    width: 18px;
-    height: auto;
-    opacity: 0.7;
-    transform-origin: 50% 0;
-    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
-    animation: xmasHang 3.6s ease-in-out infinite;
-}
-.xg-bulb {
-    width: 5px;
-    height: 7px;
-    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-    background: #ffe08a;
-    box-shadow: 0 0 6px 2px rgba(255, 214, 120, 0.6);
-    opacity: 0.85;
-    animation: xmasTwinkle 2.2s ease-in-out infinite;
+    animation: xmasHang 4s ease-in-out infinite;
 }
 @keyframes xmasHang {
     0%, 100% { transform: rotate(var(--rot, 0deg)); }
@@ -3258,5 +3228,5 @@ body.xmas .weather-section { padding-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
     .xl-bulb, .xt-light, .xt-star, .xt-glow, .xt-pink, .xt-halo { animation: none; }
     .xmas-sparkles span { animation: none; opacity: 0.5; }
-    .sl-leg, .sl-shin, .sl-tail, .sl-nose-glow, .sl-spray, .xmas-corner, .xg-item img, .xg-bulb { animation: none !important; }
+    .sl-leg, .sl-shin, .sl-tail, .sl-nose-glow, .sl-spray, .xmas-scatter img { animation: none !important; }
 }
