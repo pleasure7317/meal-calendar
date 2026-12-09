@@ -681,7 +681,7 @@ body::before {
 /* ===== Weather Section ===== */
 .weather-section {
     background: transparent;
-    padding: 18px 16px 8px;
+    padding: 18px 20px 8px;   /* 좌우 20px — 영어 구문·바로가기·어진이 카드와 끝 맞춤 */
 }
 
 .weather-container {
