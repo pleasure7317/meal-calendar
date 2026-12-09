@@ -71,13 +71,13 @@ body::before {
     display: flex;
     flex-wrap: nowrap;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
 }
 .dday-stack .dday-text {
     flex: 0 1 auto;
     white-space: nowrap;
     font-size: clamp(0.66rem, 3vw, 0.9rem);
-    padding: 5px clamp(8px, 2.6vw, 16px);
+    padding: 5px clamp(8px, 2.3vw, 16px);
     letter-spacing: 0;
 }
 .dday-text {
