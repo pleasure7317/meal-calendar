@@ -2639,7 +2639,7 @@ body::before {
     text-align: center;
 }
 
-/* ===== 읽어주고 싶은 글 (시·문구 모음) ===== */
+/* ===== 너를 위한 시 (시·문구 모음) ===== */
 .places-row + .places-row { margin-top: 8px; }
 .poems-overlay {
     display: none;

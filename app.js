@@ -2323,7 +2323,7 @@ function unlockBodyScroll() {
     window.scrollTo(0, _scrollLockY);
 }
 
-// ==================== 우리가 함께 가본 곳 (네이버 지도) ====================
+// ==================== 함께 가본 곳 (네이버 지도) ====================
 let _places = [];           // {id, name, address, lat, lng, photo_ids:[문자열 id]}
 let _placesMap = null;
 let _placeMarkers = [];
@@ -2875,7 +2875,7 @@ async function deletePlace(id) {
     if (eo) eo.addEventListener('click', e => { if (e.target === eo) closePlaceEdit(); });
 })();
 
-// ==================== 읽어주고 싶은 글 (시·문구 모음) ====================
+// ==================== 너를 위한 시 (시·문구 모음) ====================
 let _poems = [];
 let _poemsLoaded = false;
 let _poemActionId = null;
@@ -2889,6 +2889,7 @@ async function loadPoems() {
         _poems = data || [];
         sortPoems();
         _poemsLoaded = true;
+        updatePoemsCount();
     } catch (e) {
         console.warn('글 로드 실패:', e);
         _poemsLoaded = false;
@@ -2902,6 +2903,11 @@ function poemDate(p) {
     const d = new Date(p.created_at);
     return isNaN(d) ? '' : getMealKey(d);
 }
+function updatePoemsCount() {
+    const el = document.getElementById('poemsCount');
+    if (el) el.textContent = _poems.length ? `${_poems.length}편` : '';
+}
+
 function formatPoemDate(p) {
     return poemDate(p).replace(/-/g, '.');
 }
@@ -3051,6 +3057,7 @@ async function savePoem() {
         if (error) throw error;
         if (isEdit) _poems = _poems.map(p => String(p.id) === String(data.id) ? data : p);
         else _poems.unshift(data);
+        updatePoemsCount();
         sortPoems();
         _poemsLoaded = true;
         closePoemEdit();
@@ -3073,6 +3080,7 @@ async function deletePoem(id) {
         const { error } = await sb.from('poems').delete().eq('id', id);
         if (error) throw error;
         _poems = _poems.filter(x => String(x.id) !== String(id));
+        updatePoemsCount();
         renderPoems();
         showToast('삭제했어요');
     } catch (e) {
@@ -3100,6 +3108,7 @@ async function deletePoem(id) {
 async function init() {
     try { updateDday(); } catch (e) { console.warn('D-day 표시 실패:', e); }
     try { loadPlaces(); } catch (e) { console.warn('장소 로드 실패:', e); }
+    try { loadPoems(); } catch (e) { console.warn('시 로드 실패:', e); }
     try { preloadNaverMap(); } catch (e) { /* 지도 미리 받기 실패해도 열 때 다시 시도 */ }
     try { updateEnglishPhrase(); } catch (e) { console.warn('영어 구문 표시 실패:', e); }
     // 날씨는 DB 로드를 기다리지 않고 즉시 병렬로 불러옴

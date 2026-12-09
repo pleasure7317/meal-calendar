@@ -55,12 +55,13 @@
             </div>
             <button class="places-row" id="openPoems">
                 <span class="places-row-icon">📖</span>
-                <span class="places-row-title">읽어주고 싶은 글</span>
+                <span class="places-row-title">너를 위한 시</span>
+                <span class="places-row-count" id="poemsCount"></span>
                 <span class="places-row-arrow">›</span>
             </button>
             <button class="places-row" id="openPlaces">
                 <span class="places-row-icon">🗺️</span>
-                <span class="places-row-title">우리가 함께 가본 곳</span>
+                <span class="places-row-title">함께 가본 곳</span>
                 <span class="places-row-count" id="placesCount"></span>
                 <span class="places-row-arrow">›</span>
             </button>
@@ -116,11 +117,11 @@
         </div>
     </div>
 
-    <!-- 읽어주고 싶은 글: 시·문구 모음 (최신이 위) -->
+    <!-- 너를 위한 시: 시·문구 모음 (최신이 위) -->
     <div class="poems-overlay" id="poemsOverlay">
         <div class="poems-header">
             <button class="places-hbtn" id="poemsClose" aria-label="닫기">✕</button>
-            <h3 class="places-htitle poems-htitle">읽어주고 싶은 글</h3>
+            <h3 class="places-htitle poems-htitle">📖 너를 위한 시</h3>
             <button class="places-hbtn add icon" id="poemAddBtn" aria-label="글 추가">+</button>
         </div>
         <div class="poems-list" id="poemsList"></div>
@@ -170,11 +171,11 @@
         </div>
     </div>
 
-    <!-- 우리가 함께 가본 곳: 전체 화면 지도 -->
+    <!-- 함께 가본 곳: 전체 화면 지도 -->
     <div class="places-overlay" id="placesOverlay">
         <div class="places-header">
             <button class="places-hbtn" id="placesClose" aria-label="닫기">✕</button>
-            <h3 class="places-htitle">🗺️ 우리가 함께 가본 곳</h3>
+            <h3 class="places-htitle">🗺️ 함께 가본 곳</h3>
             <button class="places-hbtn add" id="placeAddBtn">+ 추가</button>
         </div>
         <div class="places-map" id="placesMap"></div>
@@ -378,6 +379,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=20261103c"></script>
+    <script src="app.js?v=20261209a"></script>
 </body>
 </html>
