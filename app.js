@@ -3527,7 +3527,7 @@ function renderXmasScatter() {
     layer.id = 'xmasScatter';
     layer.className = 'xmas-scatter';
     layer.setAttribute('aria-hidden', 'true');
-    const N = 180;  // 한 화면에 15개 정도
+    const N = 360;  // 한 화면에 30개 정도
     const order = Array.from({ length: 12 }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
     let html = '';
     for (let i = 0; i < N; i++) {
