@@ -66,11 +66,19 @@ body::before {
     padding: 8px 16px 0;
 }
 
+/* D-day 세 개를 한 줄로 — 좁은 화면에서는 글씨를 살짝 줄여 한 줄 유지 */
 .dday-stack {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: center;
     gap: 6px;
+}
+.dday-stack .dday-text {
+    flex: 0 1 auto;
+    white-space: nowrap;
+    font-size: clamp(0.66rem, 3vw, 0.9rem);
+    padding: 5px clamp(8px, 2.6vw, 16px);
+    letter-spacing: 0;
 }
 .dday-text {
     display: inline-block;
