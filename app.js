@@ -3521,12 +3521,41 @@ function startSleighRide() {
 
 // 카드 모서리에 걸친 크리스마스 장식 (카드 앞쪽, 작게) — 터치는 그대로 통과
 // deco: 1 트리 2 눈꽃 3 종 4 양말 5 리본볼 6 빨간볼 7 지팡이 8 초록볼 9 줄무늬볼 10 별 11 초록선물 12 빨간선물
-// 왼쪽 위 → 가운데 → 오른쪽 위로 흐르게 3개만 (겹치거나 몰리지 않게)
+// 규칙적으로: 영어 구문 왼쪽 위 종 + 바로가기 3칸 위 가운데에 같은 크기 볼
 const XMAS_CORNERS = [
-    { sel: '.english-card',      img: 3, size: 30, pos: 'top:-14px;left:-9px',               rot: -16 },
-    { sel: '#openPoems',         img: 6, size: 22, pos: 'top:-13px;left:calc(50% - 11px)',  rot: 0 },
-    { sel: '.gallery-container', img: 4, size: 30, pos: 'top:-12px;right:-9px',             rot: 14 },
+    { sel: '.english-card', img: 3, size: 30, pos: 'top:-14px;left:-9px',              rot: -16 },
+    { sel: '#openMovies',   img: 8, size: 20, pos: 'top:-12px;left:calc(50% - 10px)', rot: 0 },
+    { sel: '#openPoems',    img: 6, size: 20, pos: 'top:-12px;left:calc(50% - 10px)', rot: 0 },
+    { sel: '#openPlaces',   img: 9, size: 20, pos: 'top:-12px;left:calc(50% - 10px)', rot: 0 },
 ];
+
+// 어진이 카드 위쪽에 거는 전구 줄: 8번 처진 자리 중 가운데 3곳엔 장식, 나머지엔 작은 금빛 전구
+function renderXmasGarland() {
+    const host = document.querySelector('.gallery-container');
+    if (!host || host.querySelector('.xmas-garland')) return;
+    host.classList.add('xmas-has-corner');
+    const SEG = 8;
+    let wire = 'M0 1';
+    for (let k = 0; k < SEG; k++) {
+        const x0 = (k / SEG) * 100, x1 = ((k + 1) / SEG) * 100;
+        wire += ` Q${(x0 + x1) / 2} 13 ${x1} 1`;
+    }
+    const ornaments = { 3: 10, 4: 12, 5: 2 };   // 처진 자리 번호 → 장식 (별 · 빨간 선물 · 눈꽃)
+    let items = '';
+    for (let k = 0; k < SEG; k++) {
+        const left = ((k + 0.5) / SEG) * 100;
+        if (ornaments[k]) {
+            items += `<span class="xg-item" style="left:${left}%"><img src="xmas/deco-${ornaments[k]}.png" alt="" style="animation-delay:${(k * 0.4).toFixed(1)}s"></span>`;
+        } else {
+            items += `<span class="xg-bulb" style="left:${left}%;animation-delay:${(k * 0.27).toFixed(2)}s"></span>`;
+        }
+    }
+    const g = document.createElement('div');
+    g.className = 'xmas-garland';
+    g.setAttribute('aria-hidden', 'true');
+    g.innerHTML = `<svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="${wire}" fill="none" stroke="#5b544c" stroke-opacity="0.45" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>${items}`;
+    host.appendChild(g);
+}
 function renderXmasCorners() {
     XMAS_CORNERS.forEach((d, i) => {
         const host = document.querySelector(d.sel);
@@ -3664,6 +3693,7 @@ function setupXmas() {
     });
     renderXmasTrees();
     renderXmasCorners();
+    renderXmasGarland();
     startSleighRide();
 
     // 눈: 움직임 줄이기 설정이면 기본 꺼짐, ❄️ 버튼으로 끄고 켜기 (기억)
