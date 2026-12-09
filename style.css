@@ -2965,6 +2965,7 @@ body.xmas .weather-section { padding-top: 8px; }
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     z-index: -1;
+    overflow: hidden;   /* 화면 밖으로 나간 썰매 때문에 가로 스크롤 생기지 않게 */
     pointer-events: none;
 }
 .xmas-tree {
