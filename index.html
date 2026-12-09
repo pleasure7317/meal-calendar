@@ -7,14 +7,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>eojin.today</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261209d">
+    <link rel="stylesheet" href="style.css?v=20261209e">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script>
 </head>
 <body>
-    <!-- 입사 D-day -->
+    <!-- D-day: 처음 만난 날 / 다시 만난 날 / 입사 -->
     <div class="dday-bar" id="ddayBar">
-        <span class="dday-text" id="ddayText"></span>
+        <div class="dday-stack">
+            <span class="dday-text" id="ddayFirst"></span>
+            <span class="dday-text" id="ddayAgain"></span>
+            <span class="dday-text" id="ddayText"></span>
+        </div>
     </div>
 
     <!-- 오늘의 영어 구문 (호텔리어 표현) -->
@@ -440,6 +444,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=20261209d"></script>
+    <script src="app.js?v=20261209e"></script>
 </body>
 </html>

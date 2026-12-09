@@ -66,6 +66,12 @@ body::before {
     padding: 8px 16px 0;
 }
 
+.dday-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
 .dday-text {
     display: inline-block;
     background: rgba(255, 255, 255, 0.65);

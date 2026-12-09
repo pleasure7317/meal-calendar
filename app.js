@@ -1082,16 +1082,19 @@ function showToast(message) {
 
 // ==================== Init ====================
 // ==================== 입사 D-day ====================
-function updateDday() {
-    const el = document.getElementById('ddayText');
-    if (!el) return;
-    // 입사일: 2026년 5월 7일 (당일을 D+1로 카운트)
-    const start = new Date(2026, 4, 7);
+// 그날을 D+1로 세는 경과 일수
+function daysSince(y, m, d) {
     const now = new Date();
-    const s = new Date(start.getFullYear(), start.getMonth(), start.getDate());
-    const n = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const days = Math.floor((n - s) / 86400000) + 1;
-    el.textContent = `입사 D+${days}`;
+    const s = Date.UTC(y, m - 1, d);
+    const n = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.floor((n - s) / 86400000) + 1;
+}
+
+function updateDday() {
+    const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    set('ddayFirst', `처음 만난 지 D+${daysSince(2017, 9, 16)}`);   // 2017.09.16
+    set('ddayAgain', `다시 만난 지 D+${daysSince(2026, 5, 25)}`);   // 2026.05.25
+    set('ddayText', `입사 D+${daysSince(2026, 5, 7)}`);             // 2026.05.07
 }
 
 // ==================== 오늘의 영어 구문 (호텔리어 표현) ====================
