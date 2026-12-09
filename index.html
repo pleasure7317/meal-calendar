@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>eojin.today</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261209g">
+    <link rel="stylesheet" href="style.css?v=20261209h">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script>
 </head>
@@ -18,6 +18,19 @@
             <span class="dday-text" id="ddayFirst"></span>
             <span class="dday-text" id="ddayAgain"></span>
             <span class="dday-text" id="ddayText"></span>
+        </div>
+    </div>
+
+    <!-- Weather -->
+    <div class="weather-section" id="weatherSection">
+        <div class="weather-container">
+            <div class="weather-head">
+                <h2 class="weather-title">🌤️ 오늘의 홍천 날씨</h2>
+                <span class="weather-now" id="weatherNow"></span>
+            </div>
+            <div class="weather-hours" id="weatherHours">
+                <p class="weather-loading">날씨를 불러오는 중...</p>
+            </div>
         </div>
     </div>
 
@@ -47,35 +60,26 @@
         </div>
     </div>
 
-    <!-- Weather -->
-    <div class="weather-section" id="weatherSection">
-        <div class="weather-container">
-            <div class="weather-head">
-                <h2 class="weather-title">🌤️ 오늘의 홍천 날씨</h2>
-                <span class="weather-now" id="weatherNow"></span>
-            </div>
-            <div class="weather-hours" id="weatherHours">
-                <p class="weather-loading">날씨를 불러오는 중...</p>
-            </div>
-            <button class="places-row" id="openMovies">
-                <span class="places-row-icon">🎬</span>
-                <span class="places-row-title">함께 본 영화</span>
-                <span class="places-row-count" id="moviesCount"></span>
-                <span class="places-row-arrow">›</span>
-            </button>
-            <button class="places-row" id="openPoems">
-                <span class="places-row-icon">📖</span>
-                <span class="places-row-title">너를 위한 시</span>
-                <span class="places-row-count" id="poemsCount"></span>
-                <span class="places-row-arrow">›</span>
-            </button>
-            <button class="places-row" id="openPlaces">
-                <span class="places-row-icon">🗺️</span>
-                <span class="places-row-title">함께 가본 곳</span>
-                <span class="places-row-count" id="placesCount"></span>
-                <span class="places-row-arrow">›</span>
-            </button>
-        </div>
+    <!-- 바로가기: 함께 본 영화 / 너를 위한 시 / 함께 가본 곳 -->
+    <div class="links-section">
+        <button class="places-row" id="openMovies">
+            <span class="places-row-icon">🎬</span>
+            <span class="places-row-title">함께 본 영화</span>
+            <span class="places-row-count" id="moviesCount"></span>
+            <span class="places-row-arrow">›</span>
+        </button>
+        <button class="places-row" id="openPoems">
+            <span class="places-row-icon">📖</span>
+            <span class="places-row-title">너를 위한 시</span>
+            <span class="places-row-count" id="poemsCount"></span>
+            <span class="places-row-arrow">›</span>
+        </button>
+        <button class="places-row" id="openPlaces">
+            <span class="places-row-icon">🗺️</span>
+            <span class="places-row-title">함께 가본 곳</span>
+            <span class="places-row-count" id="placesCount"></span>
+            <span class="places-row-arrow">›</span>
+        </button>
     </div>
 
     <!-- 우리의 추억 갤러리 -->

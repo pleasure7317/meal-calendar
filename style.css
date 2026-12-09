@@ -2221,6 +2221,14 @@ body::before {
     transition: transform 0.1s ease;
 }
 .places-row:active { transform: scale(0.985); }
+/* 영어 구문 아래 바로가기 줄 묶음 — 어진이 카드와 같은 좌우 폭 */
+.links-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 14px;
+}
+.links-section .places-row { width: 100%; max-width: none; margin: 8px 0 0; }
+.links-section .places-row:first-child { margin-top: 0; }
 .places-row-icon { font-size: 1.15rem; line-height: 1; }
 .places-row-title { flex: 1; font-size: 0.92rem; font-weight: 700; color: #37474f; }
 .places-row-count { font-size: 0.8rem; font-weight: 600; color: #1976d2; }
@@ -2946,6 +2954,8 @@ body.xmas::before {
         url('bg.jpg') center center / cover no-repeat;
     opacity: 0.42;
 }
+
+body.xmas .dday-bar { padding-top: 30px; }
 
 /* 카드 뒤 배경 층: 위쪽 양옆 트리 (레이아웃에 영향 없음) */
 .xmas-bg {
