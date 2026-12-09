@@ -3440,7 +3440,8 @@ function renderXmasTrees() {
         +   `<span class="xs-item xs-gift"><img src="xmas/gift.png" alt=""></span>`
         +   `<span class="xs-item xs-snowman"><img src="xmas/snowman.png" alt=""></span>`
         + `</div>`;
-    document.body.prepend(bg);
+    // D-day 줄 안에 붙여서 D-day 높이가 바뀌어도 바닥·트리 위치가 따라감
+    (document.getElementById('ddayBar') || document.body).appendChild(bg);
 
     // 화면 곳곳에 은은하게 반짝이는 별빛 (고정 배경)
     const sp = document.createElement('div');

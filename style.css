@@ -2956,13 +2956,14 @@ body.xmas::before {
 }
 
 /* D-day와 날씨 사이에 트리 자리 (트리 높이만큼 벌림) */
-body.xmas .dday-bar { padding-top: 30px; padding-bottom: 86px; }
+/* 트리 위 여백 8px = 눈 바닥 아래(날씨 제목 위) 여백 8px — 트리 80 + 바닥 위치 10 + 여백 8 */
+body.xmas .dday-bar { position: relative; padding-top: 30px; padding-bottom: 98px; }
+body.xmas .weather-section { padding-top: 8px; }
 
 /* 카드 뒤 배경 층: 위쪽 양옆 트리 (레이아웃에 영향 없음) */
 .xmas-bg {
     position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 142px;
+    top: 0; left: 0; right: 0; bottom: 0;
     z-index: -1;
     pointer-events: none;
 }
