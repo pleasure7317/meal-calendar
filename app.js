@@ -3543,7 +3543,7 @@ function renderXmasScatter() {
     const addRowsTo = () => {
         const W = layer.clientWidth, H = layer.clientHeight;
         const VH = window.innerHeight || 800;
-        if (!rowH) rowH = Math.max(170, (VH + 60) / 4);   // 한 화면에 4줄 정도
+        if (!rowH) rowH = Math.max(115, (VH + 60) / 6);   // 한 화면에 6줄 정도
         const wide = W > 700;
         while (TOP0 + (rows + 0.5) * rowH < H - 50) {
             const odd = rows % 2 === 1;
