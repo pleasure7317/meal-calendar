@@ -3547,8 +3547,11 @@ function renderXmasScatter() {
         const W = layer.clientWidth, H = layer.clientHeight;
         const top0 = 175, top1 = Math.max(top0 + 100, H - 60);
         const placed = [];
-        for (const it of items) {
+        // 페이지 길이와 상관없이 한 화면에 15개 정도로 (짧을 때 한곳에 몰려 보이지 않게)
+        const allowed = Math.round((top1 - top0) / (window.innerHeight || 800) * 15);
+        for (const [n, it] of items.entries()) {
             const r = it.size / 2;
+            if (n >= allowed) { it.el.style.display = 'none'; continue; }
             let ok = null;
             for (let t = 0; t < 40 && !ok; t++) {
                 const x = 6 + r + Math.random() * (W - 12 - it.size);
@@ -3566,6 +3569,8 @@ function renderXmasScatter() {
         }
     };
     place();
+    // 처음엔 숨겨 두었다가 페이지가 자리 잡은 뒤 부드럽게 나타남
+    setTimeout(() => { place(); layer.classList.add('ready'); }, 1200);
     // 사진이 불러와지며 페이지가 길어지거나 화면 폭이 바뀌면 다시 배치
     let lastW = layer.clientWidth, lastH = layer.clientHeight, timer = null;
     if (window.ResizeObserver) {

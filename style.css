@@ -3157,7 +3157,10 @@ body.xmas .weather-hours { padding: 8px 6px 12px; margin: -8px -6px -6px; }
     z-index: 50;
     overflow: hidden;
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
 }
+.xmas-scatter.ready { opacity: 1; }
 .xmas-scatter img {
     position: absolute;
     height: auto;
