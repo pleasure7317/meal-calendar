@@ -3462,7 +3462,7 @@ function startSleighRide() {
     // 루돌프(그림 x 124 기준): 뒷발 140, 앞발 171 / 굴레 (143,40)
     const D_BACK = (140 - 124) * SC, D_FRONT = (171 - 124) * SC, HARNESS = [(143 - 124) * SC, 40 * SC];
     const GAP = (124 + 16) * SC;              // 썰매 왼쪽 → 루돌프 왼쪽 기본 간격
-    const RUN = 7000, REST = 700;             // 달리는 시간 / 사라져 있는 시간
+    const REST = 1000;                        // 썰매가 사라지고 다음 루돌프가 나오기까지
     const STRIDE = 360;                       // 발 구르는 주기(ms) — CSS 다리 애니메이션과 맞춤
     sleigh.style.transformOrigin = S_BACK + 'px ' + GROUND + 'px';
     deer.style.transformOrigin = D_BACK + 'px ' + GROUND + 'px';
@@ -3502,17 +3502,21 @@ function startSleighRide() {
         return;
     }
     const parts = [sleigh, deer, rein.parentNode];
-    const t0 = performance.now();
+    // 썰매가 화면 밖으로 완전히 빠지는 순간 끝내고, 1초 뒤 루돌프가 바로 왼쪽 끝에서 등장
+    const SPEED = 0.1;                    // px/ms (휴대폰에서 한 번 지나가는 데 약 6초)
+    const START = -66 - 6;                // 루돌프 코끝이 화면 왼쪽 바로 밖
+    let cycleStart = performance.now();
     const frame = (now) => {
         if (!sleigh.isConnected) return;
-        const c = (now - t0) % (RUN + REST);
-        if (c > RUN) {
+        const bw = bg.clientWidth;
+        const run = (bw + GAP + 8 - START) / SPEED;   // 썰매 꼬리가 오른쪽 끝을 넘을 때까지
+        let c = now - cycleStart;
+        if (c > run + REST) { cycleStart = now; c = 0; }
+        if (c > run) {
             parts.forEach(p => { p.style.visibility = 'hidden'; });
         } else {
             parts.forEach(p => { p.style.visibility = ''; });
-            const bw = bg.clientWidth;
-            const span = bw + GAP + 66 + 140;     // 썰매 꼬리까지 화면 밖으로 완전히 빠질 때까지
-            draw(-66 - 20 + (c / RUN) * span, now);
+            draw(START + c * SPEED, now);
         }
         requestAnimationFrame(frame);
     };
