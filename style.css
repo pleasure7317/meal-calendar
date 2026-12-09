@@ -2235,7 +2235,8 @@ body::before {
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
     }
-    .links-section .places-row {
+    .links-section .places-row,
+    .links-section .places-row + .places-row {
         margin: 0;
         flex-direction: column;
         justify-content: center;
