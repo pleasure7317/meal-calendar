@@ -3132,9 +3132,9 @@ body.xmas .weather-card::after {
     position: absolute;
     inset: -3px;
     border-radius: calc(var(--radius) + 3px);
-    border: 3px dotted #ffe9a6;
-    box-shadow: 0 0 14px 2px rgba(255, 210, 110, 0.6), inset 0 0 12px rgba(255, 214, 120, 0.3);
-    filter: drop-shadow(0 0 3px rgba(255, 205, 100, 1)) drop-shadow(0 0 6px rgba(255, 205, 100, 0.6));
+    border: 2px dotted rgba(255, 226, 150, 0.95);
+    box-shadow: 0 0 10px rgba(255, 214, 120, 0.35), inset 0 0 8px rgba(255, 214, 120, 0.18);
+    filter: drop-shadow(0 0 2px rgba(255, 210, 110, 0.9));
     pointer-events: none;
     animation: xmasCardGlow 2.8s ease-in-out infinite;
 }
@@ -3146,8 +3146,8 @@ body.xmas .weather-card::after { border-radius: 16px; }
 body.xmas .weather-card:nth-child(odd)::after { animation-delay: -1.1s; }
 body.xmas .weather-hours { padding: 8px 6px 12px; margin: -8px -6px -6px; }
 @keyframes xmasCardGlow {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.65; }
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 0.45; }
 }
 
 /* 페이지 곳곳 무작위 장식 (카드 앞, 반투명) */
