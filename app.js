@@ -3527,77 +3527,52 @@ function renderXmasScatter() {
     layer.id = 'xmasScatter';
     layer.className = 'xmas-scatter';
     layer.setAttribute('aria-hidden', 'true');
-    const POOL = 260;      // 미리 만들어 두는 장식 (필요한 만큼만 꺼내 씀)
-    const PER_SCREEN = 15; // 한 화면에 놓을 후보 수 (중복 거르면 8~12개)
-    const GAP = 16;        // 장식마다 둘레에 두는 보이지 않는 여유 공간(px)
+    document.body.appendChild(layer);
     const TOP0 = 175;      // 위쪽 트리·썰매 장면은 비움
     const order = Array.from({ length: 12 }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
-    const items = [];
-    for (let i = 0; i < POOL; i++) {
-        const el = document.createElement('img');
-        el.alt = '';
-        el.style.display = 'none';
-        const size = 16 + Math.round(Math.random() * 12);
-        el.style.cssText += `;width:${size}px;opacity:${(0.32 + Math.random() * 0.16).toFixed(2)};--rot:${Math.round((Math.random() - 0.5) * 50)}deg;animation-delay:${(Math.random() * 4).toFixed(2)}s`;
-        items.push({ el, size });
-        layer.appendChild(el);
-    }
-    document.body.appendChild(layer);
 
-    // 이미 놓인 장식은 절대 옮기지 않음 — 페이지가 길어지면 새로 생긴 아래쪽만 이어서 채움
-    let kept = [];     // 위에서부터 순서대로 놓인 장식 {x, y, r}
-    let filledTo = TOP0;
-    let next = 0;      // 다음에 꺼낼 장식 번호
-    let width = 0;
-
-    const fillTo = () => {
+    // 벽돌처럼 엇갈린 격자: 3개 줄 · 2개 줄을 번갈아, 자리마다 살짝만 흔들어 자연스럽게
+    // 12종을 읽는 순서대로 돌려 써서 같은 장식은 약 5줄(한 화면 이상) 떨어져서만 다시 나옴
+    // 한 번 놓은 장식은 옮기지 않고, 페이지가 길어지면 아래 줄만 이어서 추가
+    let rows = 0, count = 0, width = 0, rowH = 0;
+    const jit = (n) => (Math.random() - 0.5) * 2 * n;
+    const addRowsTo = () => {
         const W = layer.clientWidth, H = layer.clientHeight;
         const VH = window.innerHeight || 800;
-        const bottom = H - 60;
-        if (bottom - filledTo < 40) return;
-        const cand = [];
-        const want = Math.round((bottom - filledTo) / VH * PER_SCREEN);
-        for (let k = 0; k < want && next < items.length; k++) {
-            const it = items[next++];
-            const r = it.size * 0.62;   // 세로로 긴 장식·기울기까지 감안한 반경
-            const near = kept.slice(-30).concat(cand);
-            for (let t = 0; t < 40; t++) {
-                const x = 6 + r + Math.random() * (W - 12 - it.size);
-                const y = filledTo + r + Math.random() * Math.max(1, bottom - filledTo - it.size);
-                if (near.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + r + GAP)) { cand.push({ x, y, r, it }); break; }
+        if (!rowH) rowH = Math.max(170, (VH + 60) / 4);   // 한 화면에 4줄 정도
+        const wide = W > 700;
+        while (TOP0 + (rows + 0.5) * rowH < H - 50) {
+            const odd = rows % 2 === 1;
+            // 넓은 화면은 칸을 더 나눔
+            const cols = wide ? (odd ? 5 : 6) : (odd ? 2 : 3);
+            const slots = wide ? (odd ? [1, 3, 5, 7, 9] : [0, 2, 4, 6, 8, 10]) : (odd ? [2, 4] : [1, 3, 5]);
+            const div = wide ? 10 : 6;
+            for (let c = 0; c < cols; c++) {
+                const el = document.createElement('img');
+                el.alt = '';
+                const size = 18 + Math.round(Math.random() * 9);
+                const cx = wide ? (slots[c] + 0.5) / (div + 1) * W : slots[c] / div * W;
+                const cy = TOP0 + (rows + 0.5) * rowH;
+                el.src = `xmas/deco-${order[count % 12]}.png`;
+                el.style.cssText = `left:${(cx + jit(16) - size / 2).toFixed(1)}px;top:${(cy + jit(18) - size / 2).toFixed(1)}px;width:${size}px;opacity:${(0.34 + Math.random() * 0.12).toFixed(2)};--rot:${Math.round(jit(18))}deg;animation-delay:${(Math.random() * 4).toFixed(2)}s`;
+                layer.appendChild(el);
+                count++;
             }
+            rows++;
         }
-        // 한 화면 안에서는 12종이 겹치지 않게: 위에서부터 12종을 돌려 쓰고,
-        // 같은 장식이 다시 나오는 자리는 한 화면 높이 이상 떨어져 있어야 함 (아니면 안 씀)
-        cand.sort((a, b) => a.y - b.y);
-        for (const p of cand) {
-            const prev = kept[kept.length - 12];
-            if (prev && p.y - prev.y < VH + 40) continue;
-            const el = p.it.el;
-            el.src = `xmas/deco-${order[kept.length % 12]}.png`;
-            el.style.left = (p.x - p.it.size / 2) + 'px';
-            el.style.top = (p.y - p.it.size * 0.6) + 'px';
-            el.style.display = '';
-            kept.push(p);
-        }
-        filledTo = bottom;
     };
-    const reset = () => {
-        items.forEach(it => { it.el.style.display = 'none'; });
-        kept = []; filledTo = TOP0; next = 0;
-    };
+    const reset = () => { layer.innerHTML = ''; rows = 0; count = 0; rowH = 0; };
 
     width = layer.clientWidth;
-    fillTo();
+    addRowsTo();
     requestAnimationFrame(() => layer.classList.add('ready'));
-    // 사진이 불러와져 길어지면 아래만 이어 채우고, 화면 폭이 바뀔 때만 전체 새로 배치
     if (window.ResizeObserver) {
         let timer = null;
         new ResizeObserver(() => {
             clearTimeout(timer);
             timer = setTimeout(() => {
                 if (Math.abs(layer.clientWidth - width) > 2) { width = layer.clientWidth; reset(); }
-                fillTo();
+                addRowsTo();
             }, 150);
         }).observe(layer);
     }
