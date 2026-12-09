@@ -2695,6 +2695,23 @@ body::before {
     -webkit-overflow-scrolling: touch;
 }
 .poems-overlay.show { display: block; animation: fadeIn 0.25s ease; }
+/* 홈과 같은 배경 사진 · 같은 투명도 (크리스마스 기간엔 홈처럼 살짝 어둡게) */
+.poems-overlay::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url('bg.jpg') center center / cover no-repeat;
+    opacity: 0.33;
+    pointer-events: none;
+}
+body.xmas .poems-overlay { background: #e4e1ea; }
+body.xmas .poems-overlay::before {
+    background:
+        linear-gradient(180deg, rgba(22, 26, 52, 0.75) 0%, rgba(22, 26, 52, 0.35) 45%, rgba(22, 26, 52, 0.2) 100%),
+        url('bg.jpg') center center / cover no-repeat;
+    opacity: 0.42;
+}
+.poems-list { position: relative; z-index: 1; }
 .poems-header {
     position: sticky;
     top: 0;
