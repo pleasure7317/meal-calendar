@@ -3360,15 +3360,7 @@ function isXmasSeason(d) {
     return m === 12 || (m === 1 && day === 1);
 }
 
-const XMAS_LIGHT_COLORS = ['#ffd54f', '#ff8a80', '#81d4fa', '#c5e1a5', '#f48fb1'];
-
-function xmasPillText(now) {
-    const m = now.getMonth() + 1, day = now.getDate();
-    if (m === 1) return '🎉 새해 복 많이 받아';
-    if (day < 25) return `🎄 크리스마스 D-${25 - day}`;
-    if (day === 25) return '🎄 메리 크리스마스';
-    return `🎄 새해까지 D-${32 - day}`;
-}
+const XMAS_LIGHT_COLORS = ['#fff4cc', '#ffe08a', '#fff9e6', '#ffd27a'];
 
 // 위쪽 반짝이는 전구 줄 — 화면 폭에 맞춰 전구 개수 계산
 function renderXmasLights() {
@@ -3393,47 +3385,51 @@ function renderXmasLights() {
         const color = XMAS_LIGHT_COLORS[i % XMAS_LIGHT_COLORS.length];
         const by = 4 + sag;   // 줄이 가장 처진 곳에 전구
         const delay = ((i * 0.37) % 1.6).toFixed(2);
-        bulbs += `<g class="xl-bulb" style="animation-delay:${delay}s">`
-            + `<rect x="${mx - 1.8}" y="${by - 1}" width="3.6" height="3" rx="0.8" fill="#5d6d63"/>`
-            + `<ellipse cx="${mx}" cy="${by + 5.5}" rx="3.6" ry="5" fill="${color}"/>`
-            + `<ellipse cx="${mx - 1.1}" cy="${by + 4}" rx="1" ry="1.6" fill="#fff" opacity="0.6"/>`
+        const dur = (1.8 + (i * 0.53) % 1.4).toFixed(2);
+        bulbs += `<g class="xl-bulb" style="animation-delay:${delay}s;animation-duration:${dur}s">`
+            + `<circle cx="${mx}" cy="${by + 4}" r="7" fill="url(#xlGlow)"/>`
+            + `<circle cx="${mx}" cy="${by + 4}" r="2.2" fill="${color}"/>`
             + `</g>`;
     }
     wrap.innerHTML = `<svg width="${w}" height="30" viewBox="0 0 ${w} 30">`
-        + `<path d="${wire}" fill="none" stroke="#4e5d52" stroke-width="1.4"/>${bulbs}</svg>`;
+        + `<defs><radialGradient id="xlGlow"><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>`
+        + `<path d="${wire}" fill="none" stroke="#3d3a36" stroke-opacity="0.55" stroke-width="1"/>${bulbs}</svg>`;
 }
 
-// 맨 아래 눈 언덕 + 반짝이는 트리
-function renderXmasGround() {
-    if (document.getElementById('xmasGround')) return;
+// 위쪽 배경에 서 있는 트리 (따뜻한 전구가 반짝임)
+function xmasTreeSvg(w, h, seed) {
     const lights = [
-        [50, 38], [43, 52], [58, 50], [36, 68], [52, 66], [65, 72],
-        [30, 86], [46, 84], [60, 90], [72, 86], [40, 100], [56, 104],
-    ].map(([x, y], i) => `<circle class="xt-light" cx="${x}" cy="${y}" r="2.6" fill="${XMAS_LIGHT_COLORS[i % XMAS_LIGHT_COLORS.length]}" style="animation-delay:${((i * 0.29) % 1.4).toFixed(2)}s"/>`).join('');
-    const el = document.createElement('div');
-    el.id = 'xmasGround';
-    el.className = 'xmas-ground';
-    el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = `
-        <svg class="xg-tree" viewBox="0 0 100 130" width="110" height="143">
-            <defs>
-                <linearGradient id="xtg" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stop-color="#4caf7d"/><stop offset="1" stop-color="#2e7d5b"/>
-                </linearGradient>
-                <radialGradient id="xstar"><stop offset="0" stop-color="#fff8d6"/><stop offset="1" stop-color="#ffd54f" stop-opacity="0"/></radialGradient>
-            </defs>
-            <rect x="45" y="108" width="10" height="14" rx="2" fill="#8d6e63"/>
-            <path d="M50 22 L74 60 L62 60 L82 88 L68 88 L88 114 L12 114 L32 88 L18 88 L38 60 L26 60 Z" fill="url(#xtg)"/>
-            <path d="M34 62 Q50 70 66 60 M24 90 Q50 100 76 88" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
-            ${lights}
-            <circle class="xt-glow" cx="50" cy="18" r="13" fill="url(#xstar)"/>
-            <path class="xt-star" d="M50 8 L53 15.5 L61 16 L55 21 L57 29 L50 24.5 L43 29 L45 21 L39 16 L47 15.5 Z" fill="#ffd54f"/>
-        </svg>
-        <svg class="xg-hill" viewBox="0 0 400 60" preserveAspectRatio="none">
-            <path d="M0 30 Q60 6 130 22 T260 18 T400 26 L400 60 L0 60 Z" fill="#ffffff"/>
-            <path d="M0 40 Q90 22 200 34 T400 36 L400 60 L0 60 Z" fill="#f1f6fb"/>
-        </svg>`;
-    document.body.appendChild(el);
+        [50, 40], [42, 54], [58, 52], [35, 70], [51, 68], [65, 74],
+        [28, 88], [44, 86], [59, 92], [72, 88], [38, 102], [55, 106],
+    ].map(([x, y], i) => `<circle class="xt-light" cx="${x}" cy="${y}" r="2.3" fill="${XMAS_LIGHT_COLORS[i % XMAS_LIGHT_COLORS.length]}" style="animation-delay:${(((i + seed) * 0.31) % 1.6).toFixed(2)}s"/>`).join('');
+    return `<svg viewBox="0 0 100 130" width="${w}" height="${h}">
+        <defs>
+            <linearGradient id="xtg${seed}" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#3f8a68"/><stop offset="1" stop-color="#1f5a43"/>
+            </linearGradient>
+            <radialGradient id="xstar${seed}"><stop offset="0" stop-color="#fff6d0"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="45" y="110" width="10" height="14" rx="2" fill="#6d4c41"/>
+        <path d="M50 22 L74 60 L62 60 L82 88 L68 88 L88 114 L12 114 L32 88 L18 88 L38 60 L26 60 Z" fill="url(#xtg${seed})"/>
+        <path d="M34 62 Q50 70 66 60 M24 90 Q50 100 76 88" fill="none" stroke="#ffe9b0" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round"/>
+        ${lights}
+        <circle class="xt-glow" cx="50" cy="18" r="14" fill="url(#xstar${seed})"/>
+        <path class="xt-star" d="M50 8 L53 15.5 L61 16 L55 21 L57 29 L50 24.5 L43 29 L45 21 L39 16 L47 15.5 Z" fill="#ffd96b"/>
+    </svg>`;
+}
+function renderXmasTrees() {
+    const bar = document.getElementById('ddayBar');
+    if (!bar || bar.querySelector('.xmas-tree')) return;
+    const left = document.createElement('div');
+    left.className = 'xmas-tree left';
+    left.setAttribute('aria-hidden', 'true');
+    left.innerHTML = xmasTreeSvg(74, 96, 1);
+    const right = document.createElement('div');
+    right.className = 'xmas-tree right';
+    right.setAttribute('aria-hidden', 'true');
+    right.innerHTML = xmasTreeSvg(60, 78, 2);
+    bar.prepend(left);
+    bar.appendChild(right);
 }
 
 // 눈 내리는 효과 (canvas, 터치는 그대로 통과)
@@ -3501,16 +3497,6 @@ function setupXmas() {
     if (!isXmasSeason()) return;
     document.body.classList.add('xmas');
 
-    // 입사 D+ 옆 크리스마스 카운트다운
-    const bar = document.getElementById('ddayBar');
-    if (bar && !document.getElementById('xmasPill')) {
-        const pill = document.createElement('span');
-        pill.id = 'xmasPill';
-        pill.className = 'dday-text xmas-pill';
-        pill.textContent = xmasPillText(new Date());
-        bar.appendChild(pill);
-    }
-
     // 갤러리 제목 💕 → 🎄
     const gt = document.querySelector('.gallery-title');
     if (gt) gt.textContent = '🎄 어진이';
@@ -3521,7 +3507,7 @@ function setupXmas() {
         clearTimeout(lightsTimer);
         lightsTimer = setTimeout(renderXmasLights, 200);
     });
-    renderXmasGround();
+    renderXmasTrees();
 
     // 눈: 움직임 줄이기 설정이면 기본 꺼짐, ❄️ 버튼으로 끄고 켜기 (기억)
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

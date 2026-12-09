@@ -2924,17 +2924,32 @@ body::before {
 }
 
 /* ===== 크리스마스 시즌 (body.xmas, 12/1 ~ 1/1) ===== */
-body.xmas { position: relative; }
-body.xmas .dday-bar {
-    padding-top: 30px;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    flex-wrap: wrap;
+body.xmas { position: relative; background: #e4e1ea; }
+/* 배경을 살짝 어둡게 — 위쪽은 밤하늘처럼 더 짙게 (카드는 그대로) */
+body.xmas::before {
+    background:
+        linear-gradient(180deg, rgba(22, 26, 52, 0.75) 0%, rgba(22, 26, 52, 0.35) 45%, rgba(22, 26, 52, 0.2) 100%),
+        url('bg.jpg') center center / cover no-repeat;
+    opacity: 0.42;
 }
-.xmas-pill { color: #2e7d5b; }
 
-/* 위쪽 전구 줄 */
+/* D-day 줄 양옆에 트리 */
+body.xmas .dday-bar {
+    position: relative;
+    min-height: 112px;
+    padding-top: 46px;
+}
+.xmas-tree {
+    position: absolute;
+    bottom: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 10px rgba(255, 214, 120, 0.25));
+}
+.xmas-tree.left { left: max(4%, 10px); }
+.xmas-tree.right { right: max(6%, 14px); }
+.xmas-tree svg { display: block; }
+
+/* 위쪽 전구 줄 — 따뜻한 조명 */
 .xmas-lights {
     position: absolute;
     top: 0; left: 0; right: 0;
@@ -2944,45 +2959,25 @@ body.xmas .dday-bar {
     z-index: 5;
 }
 .xmas-lights svg { display: block; }
-.xl-bulb { animation: xmasTwinkle 1.6s ease-in-out infinite; }
+.xl-bulb { animation: xmasTwinkle 2.2s ease-in-out infinite; }
 @keyframes xmasTwinkle {
-    0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px currentColor); }
-    50% { opacity: 0.35; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
 }
 
-/* 맨 아래 눈 언덕 + 트리 */
-.xmas-ground {
-    position: relative;
-    height: 150px;
-    margin-top: -40px;
-    pointer-events: none;
-}
-.xg-hill {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    width: 100%;
-    height: 60px;
-}
-.xg-tree {
-    position: absolute;
-    left: 50%;
-    bottom: 26px;
-    transform: translateX(-50%);
-    filter: drop-shadow(0 6px 10px rgba(46, 125, 91, 0.25));
-}
-.xt-light { animation: xmasLight 1.4s ease-in-out infinite; }
+.xt-light { animation: xmasLight 1.8s ease-in-out infinite; filter: drop-shadow(0 0 2px #ffd27a); }
 @keyframes xmasLight {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.25; }
+    50% { opacity: 0.3; }
 }
-.xt-star { animation: xmasStar 2.4s ease-in-out infinite; transform-origin: 50px 18px; }
-.xt-glow { animation: xmasGlow 2.4s ease-in-out infinite; }
+.xt-star { animation: xmasStar 2.6s ease-in-out infinite; transform-origin: 50px 18px; }
+.xt-glow { animation: xmasGlow 2.6s ease-in-out infinite; }
 @keyframes xmasStar {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.12); }
+    50% { transform: scale(1.1); }
 }
 @keyframes xmasGlow {
-    0%, 100% { opacity: 0.5; }
+    0%, 100% { opacity: 0.45; }
     50% { opacity: 1; }
 }
 
