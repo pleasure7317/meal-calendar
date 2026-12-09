@@ -3190,6 +3190,7 @@ function renderPoems() {
         <button class="poem-tile${p.title ? '' : ' untitled'}" data-id="${p.id}">
             <span class="pt-inner">
                 <span class="pt-title">${escapeHtml(poemTileTitle(p))}</span>
+                ${p.author ? `<span class="pt-author">${escapeHtml(p.author)}</span>` : ''}
                 <span class="pt-date">${formatPoemDate(p)}</span>
             </span>
         </button>`).join('') + '</div>';
@@ -3401,23 +3402,71 @@ function renderXmasLights() {
 
 // 위쪽 배경에 서 있는 트리 (따뜻한 전구가 반짝임)
 function xmasTreeSvg(w, h, seed) {
-    const lights = [
-        [50, 40], [42, 54], [58, 52], [35, 70], [51, 68], [65, 74],
-        [28, 88], [44, 86], [59, 92], [72, 88], [38, 102], [55, 106],
-    ].map(([x, y], i) => `<circle class="xt-light" cx="${x}" cy="${y}" r="2.3" fill="${XMAS_LIGHT_COLORS[i % XMAS_LIGHT_COLORS.length]}" style="animation-delay:${(((i + seed) * 0.31) % 1.6).toFixed(2)}s"/>`).join('');
-    return `<svg viewBox="0 0 100 130" width="${w}" height="${h}">
+    // 광장 트리처럼: 촘촘한 금빛 전구 + 흰 눈꽃 볼 + 분홍·빨강·금 볼 + 나선 가랜드 + 빛나는 별
+    let r = seed * 9301 + 49297;
+    const rand = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
+    const TOP = 18, BASE = 112, HALF = 31;
+    const halfAt = y => (y - TOP) / (BASE - TOP) * HALF;   // 높이별 트리 반폭
+    const inside = (y, pad) => {
+        const hw = Math.max(0, halfAt(y) - pad);
+        return 50 + (rand() * 2 - 1) * hw;
+    };
+    const g = 'x' + seed;
+
+    // 촘촘한 전구
+    let lights = '';
+    for (let y = TOP + 5; y < BASE - 1; y += 3.2) {
+        const n = Math.max(1, Math.round(halfAt(y) / 4.2));
+        for (let k = 0; k < n; k++) {
+            const x = inside(y, 1.2), yy = y + (rand() - 0.5) * 2;
+            const warm = rand() < 0.75 ? '#ffe7a0' : '#fff6dc';
+            lights += `<circle class="xt-light" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="${(0.7 + rand() * 0.6).toFixed(2)}" fill="${warm}" style="animation-delay:${(rand() * 1.8).toFixed(2)}s;animation-duration:${(1.4 + rand() * 1.4).toFixed(2)}s"/>`;
+        }
+    }
+    // 나선 가랜드 (금빛 줄)
+    let garland = '';
+    for (let t = 0; t < 4; t++) {
+        const y1 = 30 + t * 21, y2 = y1 + 17;
+        const x1 = 50 - halfAt(y1) + 1, x2 = 50 + halfAt(y2) - 1;
+        garland += `<path d="M${x1.toFixed(1)} ${y1} Q50 ${(y1 + y2) / 2 + 9} ${x2.toFixed(1)} ${y2}" fill="none" stroke="#ffd56b" stroke-width="0.9" stroke-opacity="0.85"/>`;
+    }
+    // 장식 볼
+    const balls = [];
+    const place = (count, rad, fill, cls) => {
+        for (let k = 0; k < count; k++) {
+            const y = TOP + 12 + rand() * (BASE - TOP - 16);
+            balls.push(`<circle class="${cls}" cx="${inside(y, rad + 0.6).toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="${fill}"/>`);
+        }
+    };
+    place(9, 3.1, `url(#${g}w)`, 'xt-snow');       // 흰 눈꽃 볼
+    place(4, 2.9, `url(#${g}p)`, 'xt-pink');        // 분홍 볼 (빛남)
+    place(6, 1.9, `url(#${g}r)`, 'xt-red');
+    place(6, 1.7, `url(#${g}g)`, 'xt-gold');
+
+    return `<svg viewBox="0 0 100 130" width="${w}" height="${h}" overflow="visible">
         <defs>
-            <linearGradient id="xtg${seed}" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#3f8a68"/><stop offset="1" stop-color="#1f5a43"/>
+            <linearGradient id="${g}t" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#2f6f4e"/><stop offset="1" stop-color="#173f2c"/>
             </linearGradient>
-            <radialGradient id="xstar${seed}"><stop offset="0" stop-color="#fff6d0"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+            <radialGradient id="${g}w" cx="0.4" cy="0.35"><stop offset="0" stop-color="#ffffff"/><stop offset="0.7" stop-color="#eef2f7"/><stop offset="1" stop-color="#c9d3df"/></radialGradient>
+            <radialGradient id="${g}p" cx="0.4" cy="0.35"><stop offset="0" stop-color="#ffd1ec"/><stop offset="0.55" stop-color="#ff5fb3"/><stop offset="1" stop-color="#b8186d"/></radialGradient>
+            <radialGradient id="${g}r" cx="0.4" cy="0.35"><stop offset="0" stop-color="#ffb3a8"/><stop offset="1" stop-color="#c4261d"/></radialGradient>
+            <radialGradient id="${g}g" cx="0.4" cy="0.35"><stop offset="0" stop-color="#fff2c2"/><stop offset="1" stop-color="#d39a26"/></radialGradient>
+            <radialGradient id="${g}h"><stop offset="0" stop-color="#ffe9a8" stop-opacity="0.55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+            <radialGradient id="${g}s"><stop offset="0" stop-color="#fff6d0"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
         </defs>
-        <rect x="45" y="110" width="10" height="14" rx="2" fill="#6d4c41"/>
-        <path d="M50 22 L74 60 L62 60 L82 88 L68 88 L88 114 L12 114 L32 88 L18 88 L38 60 L26 60 Z" fill="url(#xtg${seed})"/>
-        <path d="M34 62 Q50 70 66 60 M24 90 Q50 100 76 88" fill="none" stroke="#ffe9b0" stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse class="xt-halo" cx="50" cy="70" rx="46" ry="58" fill="url(#${g}h)"/>
+        <rect x="45" y="${BASE - 2}" width="10" height="12" rx="1.5" fill="#5d4037"/>
+        <path d="M50 ${TOP} Q60 50 ${50 + HALF} ${BASE} Q50 ${BASE + 6} ${50 - HALF} ${BASE} Q40 50 50 ${TOP} Z" fill="url(#${g}t)"/>
+        <path d="M50 ${TOP + 8} Q56 46 72 ${BASE - 4}" fill="none" stroke="#3f8a62" stroke-width="1.2" stroke-opacity="0.5"/>
+        ${garland}
         ${lights}
-        <circle class="xt-glow" cx="50" cy="18" r="14" fill="url(#xstar${seed})"/>
-        <path class="xt-star" d="M50 8 L53 15.5 L61 16 L55 21 L57 29 L50 24.5 L43 29 L45 21 L39 16 L47 15.5 Z" fill="#ffd96b"/>
+        ${balls.join('')}
+        <circle class="xt-glow" cx="50" cy="15" r="15" fill="url(#${g}s)"/>
+        <path class="xt-star" d="M50 5 L53.2 12.6 L61.4 13.2 L55.2 18.4 L57.2 26.4 L50 22 L42.8 26.4 L44.8 18.4 L38.6 13.2 L46.8 12.6 Z" fill="#ffd96b" stroke="#fff3c4" stroke-width="0.6"/>
+        <g class="xt-base" fill="#ffe7a0">
+            <circle cx="38" cy="${BASE + 9}" r="1"/><circle cx="44" cy="${BASE + 10}" r="1"/><circle cx="56" cy="${BASE + 10}" r="1"/><circle cx="62" cy="${BASE + 9}" r="1"/>
+        </g>
     </svg>`;
 }
 // 직접 그린 산타 썰매 / 루돌프 — 따로 움직여서 루돌프가 끌고 썰매가 끌려옴

@@ -2781,6 +2781,15 @@ body.xmas .poems-overlay::before {
     overflow: hidden;
 }
 .poem-tile.untitled .pt-title { font-weight: 400; color: #546e7a; }
+.pt-author {
+    margin-top: 5px;
+    font-size: 0.68rem;
+    color: #a3b1ba;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
 .pt-date {
     position: absolute;
     left: 0; right: 0;
@@ -3145,7 +3154,14 @@ body.xmas .weather-section { padding-top: 8px; }
     50% { opacity: 0.45; }
 }
 
-.xt-light { animation: xmasLight 1.8s ease-in-out infinite; filter: drop-shadow(0 0 2px #ffd27a); }
+.xt-light { animation: xmasLight 1.8s ease-in-out infinite; filter: drop-shadow(0 0 1.5px #ffd27a); }
+.xt-pink { filter: drop-shadow(0 0 2.5px #ff6ec4); animation: xmasPink 2.2s ease-in-out infinite; }
+.xt-snow { filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.9)); }
+.xt-halo { animation: xmasGlow 3s ease-in-out infinite; }
+@keyframes xmasPink {
+    0%, 100% { filter: drop-shadow(0 0 3px #ff6ec4); }
+    50% { filter: drop-shadow(0 0 1px #ff6ec4); }
+}
 @keyframes xmasLight {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.3; }
@@ -3190,7 +3206,7 @@ body.xmas .weather-section { padding-top: 8px; }
 .snow-toggle.off { opacity: 0.45; }
 
 @media (prefers-reduced-motion: reduce) {
-    .xl-bulb, .xt-light, .xt-star, .xt-glow { animation: none; }
+    .xl-bulb, .xt-light, .xt-star, .xt-glow, .xt-pink, .xt-halo { animation: none; }
     .xmas-sparkles span { animation: none; opacity: 0.5; }
     .sl-leg, .sl-shin, .sl-tail, .sl-nose-glow, .sl-spray { animation: none !important; }
 }
