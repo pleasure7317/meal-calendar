@@ -3527,7 +3527,7 @@ function renderXmasScatter() {
     layer.id = 'xmasScatter';
     layer.className = 'xmas-scatter';
     layer.setAttribute('aria-hidden', 'true');
-    const N = 360;  // 한 화면에 30개 정도 (자리가 없으면 그만큼 덜 놓임)
+    const N = 180;  // 한 화면에 15개 정도 (자리가 없으면 그만큼 덜 놓임)
     const GAP = 16; // 장식마다 둘레에 두는 보이지 않는 여유 공간(px)
     const order = Array.from({ length: 12 }, (_, i) => i + 1).sort(() => Math.random() - 0.5);
     const items = [];
