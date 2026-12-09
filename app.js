@@ -3420,19 +3420,32 @@ function xmasTreeSvg(w, h, seed) {
         <path class="xt-star" d="M50 8 L53 15.5 L61 16 L55 21 L57 29 L50 24.5 L43 29 L45 21 L39 16 L47 15.5 Z" fill="#ffd96b"/>
     </svg>`;
 }
+// 트리·반짝이는 모두 카드 뒤 배경 층에 — 기존 카드 위치는 그대로
 function renderXmasTrees() {
-    const bar = document.getElementById('ddayBar');
-    if (!bar || bar.querySelector('.xmas-tree')) return;
-    const left = document.createElement('div');
-    left.className = 'xmas-tree left';
-    left.setAttribute('aria-hidden', 'true');
-    left.innerHTML = xmasTreeSvg(74, 96, 1);
-    const right = document.createElement('div');
-    right.className = 'xmas-tree right';
-    right.setAttribute('aria-hidden', 'true');
-    right.innerHTML = xmasTreeSvg(60, 78, 2);
-    bar.prepend(left);
-    bar.appendChild(right);
+    if (document.getElementById('xmasBg')) return;
+    const bg = document.createElement('div');
+    bg.id = 'xmasBg';
+    bg.className = 'xmas-bg';
+    bg.setAttribute('aria-hidden', 'true');
+    bg.innerHTML = `<div class="xmas-tree left">${xmasTreeSvg(74, 96, 1)}</div>`
+        + `<div class="xmas-tree right">${xmasTreeSvg(60, 78, 2)}</div>`;
+    document.body.prepend(bg);
+
+    // 화면 곳곳에 은은하게 반짝이는 별빛 (고정 배경)
+    const sp = document.createElement('div');
+    sp.className = 'xmas-sparkles';
+    sp.setAttribute('aria-hidden', 'true');
+    let html = '';
+    for (let i = 0; i < 16; i++) {
+        const x = (i * 61.8 + 7) % 100;
+        const y = (i * 37.3 + 11) % 100;
+        const size = 6 + (i % 4) * 2;
+        const delay = ((i * 0.43) % 3).toFixed(2);
+        const dur = (2.4 + (i % 5) * 0.5).toFixed(1);
+        html += `<span style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${size}px;height:${size}px;animation-delay:${delay}s;animation-duration:${dur}s"></span>`;
+    }
+    sp.innerHTML = html;
+    document.body.prepend(sp);
 }
 
 // 눈 내리는 효과 (canvas, 터치는 그대로 통과)

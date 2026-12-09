@@ -2939,21 +2939,41 @@ body.xmas::before {
     opacity: 0.42;
 }
 
-/* D-day 줄 양옆에 트리 */
-body.xmas .dday-bar {
-    position: relative;
-    min-height: 112px;
-    padding-top: 46px;
+/* 카드 뒤 배경 층: 위쪽 양옆 트리 (레이아웃에 영향 없음) */
+.xmas-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 124px;
+    z-index: -1;
+    pointer-events: none;
 }
 .xmas-tree {
     position: absolute;
-    bottom: 0;
-    pointer-events: none;
-    filter: drop-shadow(0 4px 10px rgba(255, 214, 120, 0.25));
+    bottom: 4px;
+    filter: drop-shadow(0 4px 12px rgba(255, 214, 120, 0.3));
 }
-.xmas-tree.left { left: max(4%, 10px); }
-.xmas-tree.right { right: max(6%, 14px); }
+.xmas-tree.left { left: max(3%, 8px); }
+.xmas-tree.right { right: max(5%, 12px); }
 .xmas-tree svg { display: block; }
+
+/* 고정 배경 별빛 */
+.xmas-sparkles {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+.xmas-sparkles span {
+    position: absolute;
+    background: radial-gradient(circle, #fff6d6 0%, rgba(255, 220, 140, 0.6) 35%, rgba(255, 220, 140, 0) 70%);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    animation: xmasSparkle 3s ease-in-out infinite;
+    opacity: 0;
+}
+@keyframes xmasSparkle {
+    0%, 100% { opacity: 0; transform: scale(0.6); }
+    50% { opacity: 0.9; transform: scale(1.15); }
+}
 
 /* 위쪽 전구 줄 — 따뜻한 조명 */
 .xmas-lights {
@@ -2962,7 +2982,7 @@ body.xmas .dday-bar {
     height: 30px;
     overflow: hidden;
     pointer-events: none;
-    z-index: 5;
+    z-index: -1;
 }
 .xmas-lights svg { display: block; }
 .xl-bulb { animation: xmasTwinkle 2.2s ease-in-out infinite; }
@@ -3017,4 +3037,5 @@ body.xmas .dday-bar {
 
 @media (prefers-reduced-motion: reduce) {
     .xl-bulb, .xt-light, .xt-star, .xt-glow { animation: none; }
+    .xmas-sparkles span { animation: none; opacity: 0.5; }
 }
