@@ -3581,7 +3581,7 @@ function renderXmasScatter() {
     };
     place();
     // 처음엔 숨겨 두었다가 페이지가 자리 잡은 뒤 부드럽게 나타남
-    setTimeout(() => { place(); layer.classList.add('ready'); }, 1200);
+    setTimeout(() => { place(); layer.classList.add('ready'); }, 250);
     // 사진이 불러와지며 페이지가 길어지거나 화면 폭이 바뀌면 다시 배치
     let lastW = layer.clientWidth, lastH = layer.clientHeight, timer = null;
     if (window.ResizeObserver) {
