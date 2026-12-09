@@ -3119,25 +3119,22 @@ body.xmas .weather-section { padding-top: 8px; }
     50% { transform: translateY(-2.5px); }
 }
 
-/* 홈 배경 장식: 페이지 전체 높이 (카드 뒤) */
-.xmas-deco {
+/* 카드 모서리에 걸친 장식 */
+.xmas-has-corner { position: relative; }
+.xmas-corner {
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-}
-.xmas-deco img {
-    position: absolute;
+    z-index: 3;
     height: auto;
-    opacity: 0.8;
+    pointer-events: none;
+    transform-origin: 50% 0;
     transform: rotate(var(--rot, 0deg));
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
-    animation: xmasDecoSway 4.5s ease-in-out infinite;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.18));
+    animation: xmasHang 3.6s ease-in-out infinite;
 }
-@keyframes xmasDecoSway {
+.xmas-corner.still { animation: none; }
+@keyframes xmasHang {
     0%, 100% { transform: rotate(var(--rot, 0deg)); }
-    50% { transform: rotate(calc(var(--rot, 0deg) + 6deg)); }
+    50% { transform: rotate(calc(var(--rot, 0deg) + 7deg)); }
 }
 
 /* 고정 배경 별빛 */
@@ -3229,5 +3226,5 @@ body.xmas .weather-section { padding-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
     .xl-bulb, .xt-light, .xt-star, .xt-glow, .xt-pink, .xt-halo { animation: none; }
     .xmas-sparkles span { animation: none; opacity: 0.5; }
-    .sl-leg, .sl-shin, .sl-tail, .sl-nose-glow, .sl-spray, .xmas-deco img { animation: none !important; }
+    .sl-leg, .sl-shin, .sl-tail, .sl-nose-glow, .sl-spray, .xmas-corner { animation: none !important; }
 }

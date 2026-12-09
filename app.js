@@ -3519,30 +3519,31 @@ function startSleighRide() {
     requestAnimationFrame(frame);
 }
 
-// 홈 배경 장식 (트리·종·양말·지팡이·볼·별·선물 등 12종) — 카드 뒤, 페이지 전체에 골고루
-function renderXmasDeco() {
-    if (document.getElementById('xmasDeco')) return;
-    const layer = document.createElement('div');
-    layer.id = 'xmasDeco';
-    layer.className = 'xmas-deco';
-    layer.setAttribute('aria-hidden', 'true');
-    let r = 7;
-    const rand = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
-    const N = 28;
-    let html = '';
-    for (let i = 0; i < N; i++) {
-        const img = (i % 12) + 1;
-        // 세로로 고르게 나누고 조금씩 흔들기, 가로는 좌·우·가운데를 번갈아
-        const yPct = ((i + 0.5) / N) * 100 + (rand() - 0.5) * (70 / N);
-        const lane = i % 3;
-        const xPct = lane === 0 ? 1 + rand() * 14 : lane === 1 ? 84 + rand() * 13 : 25 + rand() * 50;
-        const size = 26 + Math.round(rand() * 14);
-        const rot = Math.round((rand() - 0.5) * 40);
-        const delay = (rand() * 4).toFixed(2);
-        html += `<img src="xmas/deco-${img}.png" alt="" style="top:calc(170px + (100% - 230px) * ${(yPct / 100).toFixed(4)});left:${xPct.toFixed(1)}%;width:${size}px;--rot:${rot}deg;animation-delay:${delay}s">`;
-    }
-    layer.innerHTML = html;
-    document.body.prepend(layer);
+// 카드 모서리에 걸친 크리스마스 장식 (카드 앞쪽, 작게) — 터치는 그대로 통과
+// deco: 1 트리 2 눈꽃 3 종 4 양말 5 리본볼 6 빨간볼 7 지팡이 8 초록볼 9 줄무늬볼 10 별 11 초록선물 12 빨간선물
+const XMAS_CORNERS = [
+    { sel: '.english-card',     img: 3,  size: 30, pos: 'top:-14px;left:-9px',     rot: -16 },
+    { sel: '.english-card',     img: 11, size: 28, pos: 'bottom:-11px;right:-8px', rot: 10, still: true },
+    { sel: '#openMovies',       img: 10, size: 22, pos: 'top:-9px;left:-7px',      rot: -12 },
+    { sel: '#openPoems',        img: 6,  size: 22, pos: 'top:-13px;right:10px',    rot: 0 },
+    { sel: '#openPlaces',       img: 7,  size: 20, pos: 'top:-11px;right:-6px',    rot: 18 },
+    { sel: '.gallery-container', img: 9, size: 28, pos: 'top:-15px;left:22%',      rot: -6 },
+    { sel: '.gallery-container', img: 4, size: 30, pos: 'top:-12px;right:-9px',    rot: 14 },
+];
+function renderXmasCorners() {
+    XMAS_CORNERS.forEach((d, i) => {
+        const host = document.querySelector(d.sel);
+        if (!host || host.querySelector(`.xmas-corner[data-i="${i}"]`)) return;
+        host.classList.add('xmas-has-corner');
+        const img = document.createElement('img');
+        img.className = 'xmas-corner' + (d.still ? ' still' : '');
+        img.dataset.i = i;
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        img.src = `xmas/deco-${d.img}.png`;
+        img.style.cssText = `${d.pos};width:${d.size}px;--rot:${d.rot}deg;animation-delay:${(i * 0.37).toFixed(2)}s`;
+        host.appendChild(img);
+    });
 }
 
 // 트리·반짝이는 모두 카드 뒤 배경 층에 — 기존 카드 위치는 그대로
@@ -3665,7 +3666,7 @@ function setupXmas() {
         lightsTimer = setTimeout(renderXmasLights, 200);
     });
     renderXmasTrees();
-    renderXmasDeco();
+    renderXmasCorners();
     startSleighRide();
 
     // 눈: 움직임 줄이기 설정이면 기본 꺼짐, ❄️ 버튼으로 끄고 켜기 (기억)
