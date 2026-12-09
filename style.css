@@ -2997,29 +2997,43 @@ body.xmas .weather-section { padding-top: 8px; }
 }
 .xs-item { position: relative; display: block; }
 .xs-item img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18)); }
-.xs-deer { width: 52px; animation: xmasBob 2.8s ease-in-out infinite; }
-.xs-santa { width: 54px; animation: xmasBob 3.2s ease-in-out infinite 0.4s; }
 .xs-gift { width: 28px; margin-bottom: 1px; }
 .xs-snowman { width: 46px; }
-/* 루돌프 빨간 코 (반짝) */
-.xs-nose {
+/* 산타 썰매: 왼쪽 밖 → 오른쪽 밖으로 달리고, 잠깐 쉬었다 다시 등장 */
+.xmas-sleigh {
     position: absolute;
-    left: 6.5%;
-    top: 29%;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ff3b3b;
-    box-shadow: 0 0 6px 2px rgba(255, 70, 70, 0.75);
-    animation: xmasNose 1.6s ease-in-out infinite;
+    left: 0;
+    bottom: 14px;
+    width: 150px;
+    animation: xmasSleighRun 15s linear infinite;
+    will-change: transform;
 }
-@keyframes xmasNose {
-    0%, 100% { opacity: 1; box-shadow: 0 0 7px 3px rgba(255, 70, 70, 0.8); }
-    50% { opacity: 0.75; box-shadow: 0 0 2px 1px rgba(255, 70, 70, 0.4); }
+@keyframes xmasSleighRun {
+    0%   { transform: translateX(-170px); }
+    72%  { transform: translateX(calc(100vw + 20px)); }
+    100% { transform: translateX(calc(100vw + 20px)); }
+}
+.xmas-sleigh-bob { animation: xmasBob 0.5s ease-in-out infinite; }
+.xmas-sleigh svg { display: block; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2)); }
+.xmas-sleigh .sl-leg { animation: xmasGallop 0.5s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+.xmas-sleigh .sl-leg.b { animation-delay: -0.25s; }
+@keyframes xmasGallop {
+    0%, 100% { transform: rotate(14deg); }
+    50% { transform: rotate(-14deg); }
+}
+.xmas-sleigh .sl-nose { animation: xmasNoseGlow 1.2s ease-in-out infinite; }
+@keyframes xmasNoseGlow {
+    0%, 100% { filter: drop-shadow(0 0 3px #ff4646); opacity: 1; }
+    50% { filter: none; opacity: 0.75; }
+}
+.xmas-sleigh .sl-trail { animation: xmasTrail 0.8s ease-in-out infinite; }
+@keyframes xmasTrail {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.2; }
 }
 @keyframes xmasBob {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2px); }
+    50% { transform: translateY(-2.5px); }
 }
 
 /* 고정 배경 별빛 */
@@ -3104,5 +3118,6 @@ body.xmas .weather-section { padding-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
     .xl-bulb, .xt-light, .xt-star, .xt-glow { animation: none; }
     .xmas-sparkles span { animation: none; opacity: 0.5; }
-    .xs-deer, .xs-santa, .xs-nose { animation: none; }
+    .xmas-sleigh, .xmas-sleigh-bob, .sl-leg, .sl-nose, .sl-trail { animation: none; }
+    .xmas-sleigh { left: 30%; }
 }

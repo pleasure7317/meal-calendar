@@ -3420,6 +3420,49 @@ function xmasTreeSvg(w, h, seed) {
         <path class="xt-star" d="M50 8 L53 15.5 L61 16 L55 21 L57 29 L50 24.5 L43 29 L45 21 L39 16 L47 15.5 Z" fill="#ffd96b"/>
     </svg>`;
 }
+const XMAS_SLEIGH_SVG = `<svg viewBox="0 0 170 64" width="150" height="56">
+  <g class="sl-trail" fill="#ffe9a8">
+    <circle cx="6" cy="40" r="1.4"/><circle cx="14" cy="35" r="1"/><circle cx="20" cy="44" r="1.2"/><circle cx="11" cy="48" r="0.8"/>
+  </g>
+  <!-- 고삐 -->
+  <path d="M84 30 Q104 34 124 31" fill="none" stroke="#e0b44c" stroke-width="1.3"/>
+  <!-- 선물 자루 -->
+  <path d="M34 30 Q30 12 44 10 Q56 9 54 28 Z" fill="#7b5236"/>
+  <path d="M42 10 Q44 6 48 9" fill="none" stroke="#c9a15a" stroke-width="1.4"/>
+  <!-- 산타 -->
+  <ellipse cx="64" cy="26" rx="10" ry="9" fill="#d7322f"/>
+  <circle cx="68" cy="14" r="5.4" fill="#ffd2a8"/>
+  <path d="M63 15 Q68 25 74 15 Q72 21 68 22 Q64 21 63 15 Z" fill="#ffffff"/>
+  <path d="M62 11 Q66 2 76 6 L73 11 Z" fill="#d7322f"/>
+  <circle cx="77" cy="6.5" r="2" fill="#ffffff"/>
+  <rect x="61.5" y="10.4" width="12.5" height="2.6" rx="1.3" fill="#ffffff"/>
+  <path d="M72 24 Q80 24 84 29" fill="none" stroke="#d7322f" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="84.5" cy="29.5" r="2" fill="#2b2b2b"/>
+  <!-- 썰매 -->
+  <path d="M30 30 L86 30 Q92 30 90 38 L86 44 L38 44 Q28 44 30 36 Z" fill="#c62828"/>
+  <path d="M32 33 L87 33" stroke="#f2c85b" stroke-width="1.6"/>
+  <path d="M44 44 L42 51 M76 44 L78 51" stroke="#d9a93f" stroke-width="2"/>
+  <path d="M26 51 L84 51 Q94 51 94 45" fill="none" stroke="#e8bb4a" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- 루돌프 -->
+  <g class="sl-deer">
+    <path d="M126 22 Q128 14 124 9 M126 15 L121 13 M134 19 Q138 11 136 6 M135 13 L140 11" fill="none" stroke="#6d4c37" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="128" cy="34" rx="15" ry="7.5" fill="#a87650"/>
+    <path d="M138 31 Q142 22 146 20 L150 24 Q146 28 142 34 Z" fill="#a87650"/>
+    <ellipse cx="150" cy="22" rx="7" ry="5" fill="#b9845b"/>
+    <circle cx="149" cy="20" r="1" fill="#2b2b2b"/>
+    <circle class="sl-nose" cx="157" cy="23" r="2.6" fill="#ff3b3b"/>
+    <path d="M114 32 L110 29" stroke="#a87650" stroke-width="3" stroke-linecap="round"/>
+    <g stroke="#8a5d3e" stroke-width="2.6" stroke-linecap="round">
+      <path class="sl-leg a" d="M118 39 L113 48"/>
+      <path class="sl-leg b" d="M123 40 L121 50"/>
+      <path class="sl-leg a" d="M135 40 L141 48"/>
+      <path class="sl-leg b" d="M139 39 L146 46"/>
+    </g>
+    <path d="M118 30 Q124 36 132 31" fill="none" stroke="#c62828" stroke-width="2.2"/>
+    <circle cx="125" cy="34" r="1.5" fill="#f2c85b"/>
+  </g>
+</svg>`;
+
 // 트리·반짝이는 모두 카드 뒤 배경 층에 — 기존 카드 위치는 그대로
 function renderXmasTrees() {
     if (document.getElementById('xmasBg')) return;
@@ -3435,11 +3478,11 @@ function renderXmasTrees() {
         + `<div class="xmas-tree left">${xmasTreeSvg(62, 80, 1)}</div>`
         + `<div class="xmas-tree right">${xmasTreeSvg(51, 66, 2)}</div>`
         + `<div class="xmas-scene">`
-        +   `<span class="xs-item xs-deer"><img src="xmas/deer.png" alt=""><i class="xs-nose"></i></span>`
-        +   `<span class="xs-item xs-santa"><img src="xmas/santa.png" alt=""></span>`
         +   `<span class="xs-item xs-gift"><img src="xmas/gift.png" alt=""></span>`
         +   `<span class="xs-item xs-snowman"><img src="xmas/snowman.png" alt=""></span>`
-        + `</div>`;
+        + `</div>`
+        // 루돌프가 끄는 산타 썰매: 오른쪽으로 달려 사라졌다가 다시 왼쪽에서 등장
+        + `<div class="xmas-sleigh"><div class="xmas-sleigh-bob">${XMAS_SLEIGH_SVG}</div></div>`;
     // D-day 줄 안에 붙여서 D-day 높이가 바뀌어도 바닥·트리 위치가 따라감
     (document.getElementById('ddayBar') || document.body).appendChild(bg);
 
