@@ -2922,3 +2922,98 @@ body::before {
     font-size: 0.75rem;
     font-weight: 600;
 }
+
+/* ===== 크리스마스 시즌 (body.xmas, 12/1 ~ 1/1) ===== */
+body.xmas { position: relative; }
+body.xmas .dday-bar {
+    padding-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.xmas-pill { color: #2e7d5b; }
+
+/* 위쪽 전구 줄 */
+.xmas-lights {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 30px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+.xmas-lights svg { display: block; }
+.xl-bulb { animation: xmasTwinkle 1.6s ease-in-out infinite; }
+@keyframes xmasTwinkle {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px currentColor); }
+    50% { opacity: 0.35; }
+}
+
+/* 맨 아래 눈 언덕 + 트리 */
+.xmas-ground {
+    position: relative;
+    height: 150px;
+    margin-top: -40px;
+    pointer-events: none;
+}
+.xg-hill {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 60px;
+}
+.xg-tree {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 6px 10px rgba(46, 125, 91, 0.25));
+}
+.xt-light { animation: xmasLight 1.4s ease-in-out infinite; }
+@keyframes xmasLight {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+}
+.xt-star { animation: xmasStar 2.4s ease-in-out infinite; transform-origin: 50px 18px; }
+.xt-glow { animation: xmasGlow 2.4s ease-in-out infinite; }
+@keyframes xmasStar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+@keyframes xmasGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* 눈 */
+.snow-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+}
+.snow-toggle {
+    position: fixed;
+    right: 14px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+    z-index: 901;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+.snow-toggle:active { transform: scale(0.94); }
+.snow-toggle.off { opacity: 0.45; }
+
+@media (prefers-reduced-motion: reduce) {
+    .xl-bulb, .xt-light, .xt-star, .xt-glow { animation: none; }
+}

@@ -15,7 +15,7 @@ try {
 // ==================== Emoji (Twemoji) ====================
 // 로컬에 받아둔 Microsoft Fluent 3D 이모지 목록 (codepoint 키)
 const FLUENT3D = new Set([
-    '1f305','1f319','1f324','1f326','1f327','1f328','1f338','1f35a','1f373','1f37d',
+    '1f305','1f319','1f384','1f324','1f326','1f327','1f328','1f338','1f35a','1f373','1f37d',
     '1f389','1f3ac','1f3b2','1f3e8','1f446','1f495','1f497','1f4a7','1f4aa','1f4ca','1f4cc','1f4d2','1f4da','1f516',
     '1f4d6','1f4d7','1f4f7','1f4f8','1f50d','1f525','1f5d1','1f60a','1f622','1f624',
     '1f504','1f50a','1f62e-200d-1f4a8','1f634','1f912','1f917','1f929','1f963','1f969','1f970',
@@ -3353,8 +3353,198 @@ async function deletePoem(id) {
     });
 })();
 
+// ==================== 크리스마스 시즌 (12/1 ~ 1/1) ====================
+function isXmasSeason(d) {
+    d = d || new Date();
+    const m = d.getMonth() + 1, day = d.getDate();
+    return m === 12 || (m === 1 && day === 1);
+}
+
+const XMAS_LIGHT_COLORS = ['#ffd54f', '#ff8a80', '#81d4fa', '#c5e1a5', '#f48fb1'];
+
+function xmasPillText(now) {
+    const m = now.getMonth() + 1, day = now.getDate();
+    if (m === 1) return '🎉 새해 복 많이 받아';
+    if (day < 25) return `🎄 크리스마스 D-${25 - day}`;
+    if (day === 25) return '🎄 메리 크리스마스';
+    return `🎄 새해까지 D-${32 - day}`;
+}
+
+// 위쪽 반짝이는 전구 줄 — 화면 폭에 맞춰 전구 개수 계산
+function renderXmasLights() {
+    let wrap = document.getElementById('xmasLights');
+    if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'xmasLights';
+        wrap.className = 'xmas-lights';
+        wrap.setAttribute('aria-hidden', 'true');
+        document.body.prepend(wrap);
+    }
+    const w = document.documentElement.clientWidth;
+    const gap = w < 500 ? 30 : 38;
+    const n = Math.max(6, Math.floor(w / gap));
+    const step = w / n;
+    const sag = 7;
+    let wire = `M0 4`;
+    let bulbs = '';
+    for (let i = 0; i < n; i++) {
+        const x0 = i * step, x1 = x0 + step, mx = x0 + step / 2;
+        wire += ` Q${mx} ${4 + sag * 2} ${x1} 4`;
+        const color = XMAS_LIGHT_COLORS[i % XMAS_LIGHT_COLORS.length];
+        const by = 4 + sag;   // 줄이 가장 처진 곳에 전구
+        const delay = ((i * 0.37) % 1.6).toFixed(2);
+        bulbs += `<g class="xl-bulb" style="animation-delay:${delay}s">`
+            + `<rect x="${mx - 1.8}" y="${by - 1}" width="3.6" height="3" rx="0.8" fill="#5d6d63"/>`
+            + `<ellipse cx="${mx}" cy="${by + 5.5}" rx="3.6" ry="5" fill="${color}"/>`
+            + `<ellipse cx="${mx - 1.1}" cy="${by + 4}" rx="1" ry="1.6" fill="#fff" opacity="0.6"/>`
+            + `</g>`;
+    }
+    wrap.innerHTML = `<svg width="${w}" height="30" viewBox="0 0 ${w} 30">`
+        + `<path d="${wire}" fill="none" stroke="#4e5d52" stroke-width="1.4"/>${bulbs}</svg>`;
+}
+
+// 맨 아래 눈 언덕 + 반짝이는 트리
+function renderXmasGround() {
+    if (document.getElementById('xmasGround')) return;
+    const lights = [
+        [50, 38], [43, 52], [58, 50], [36, 68], [52, 66], [65, 72],
+        [30, 86], [46, 84], [60, 90], [72, 86], [40, 100], [56, 104],
+    ].map(([x, y], i) => `<circle class="xt-light" cx="${x}" cy="${y}" r="2.6" fill="${XMAS_LIGHT_COLORS[i % XMAS_LIGHT_COLORS.length]}" style="animation-delay:${((i * 0.29) % 1.4).toFixed(2)}s"/>`).join('');
+    const el = document.createElement('div');
+    el.id = 'xmasGround';
+    el.className = 'xmas-ground';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = `
+        <svg class="xg-tree" viewBox="0 0 100 130" width="110" height="143">
+            <defs>
+                <linearGradient id="xtg" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0" stop-color="#4caf7d"/><stop offset="1" stop-color="#2e7d5b"/>
+                </linearGradient>
+                <radialGradient id="xstar"><stop offset="0" stop-color="#fff8d6"/><stop offset="1" stop-color="#ffd54f" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect x="45" y="108" width="10" height="14" rx="2" fill="#8d6e63"/>
+            <path d="M50 22 L74 60 L62 60 L82 88 L68 88 L88 114 L12 114 L32 88 L18 88 L38 60 L26 60 Z" fill="url(#xtg)"/>
+            <path d="M34 62 Q50 70 66 60 M24 90 Q50 100 76 88" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+            ${lights}
+            <circle class="xt-glow" cx="50" cy="18" r="13" fill="url(#xstar)"/>
+            <path class="xt-star" d="M50 8 L53 15.5 L61 16 L55 21 L57 29 L50 24.5 L43 29 L45 21 L39 16 L47 15.5 Z" fill="#ffd54f"/>
+        </svg>
+        <svg class="xg-hill" viewBox="0 0 400 60" preserveAspectRatio="none">
+            <path d="M0 30 Q60 6 130 22 T260 18 T400 26 L400 60 L0 60 Z" fill="#ffffff"/>
+            <path d="M0 40 Q90 22 200 34 T400 36 L400 60 L0 60 Z" fill="#f1f6fb"/>
+        </svg>`;
+    document.body.appendChild(el);
+}
+
+// 눈 내리는 효과 (canvas, 터치는 그대로 통과)
+let _snow = null;
+function startSnow() {
+    if (_snow) { _snow.canvas.style.display = ''; _snow.running = true; requestAnimationFrame(_snow.tick); return; }
+    const canvas = document.createElement('canvas');
+    canvas.className = 'snow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0, flakes = [];
+    const make = (anywhere) => ({
+        x: Math.random() * w,
+        y: anywhere ? Math.random() * h : -10,
+        r: 1 + Math.random() * 2.4,
+        vy: 0.35 + Math.random() * 0.75,
+        sway: 0.4 + Math.random() * 0.9,
+        phase: Math.random() * Math.PI * 2,
+        a: 0.55 + Math.random() * 0.4,
+    });
+    const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = w < 768 ? 42 : 80;
+        while (flakes.length < count) flakes.push(make(true));
+        flakes.length = count;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    let last = performance.now();
+    _snow = { canvas, running: true, tick: null };
+    _snow.tick = (now) => {
+        if (!_snow.running) return;
+        const dt = Math.min((now - last) / 16.7, 3);
+        last = now;
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+            f.phase += 0.012 * dt;
+            f.y += f.vy * dt;
+            f.x += Math.sin(f.phase) * f.sway * 0.35 * dt;
+            if (f.y > h + 6) Object.assign(f, make(false));
+            if (f.x < -6) f.x = w + 4; else if (f.x > w + 6) f.x = -4;
+            ctx.globalAlpha = f.a;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(_snow.tick);
+    };
+    requestAnimationFrame(_snow.tick);
+}
+function stopSnow() {
+    if (!_snow) return;
+    _snow.running = false;
+    _snow.canvas.style.display = 'none';
+}
+
+function setupXmas() {
+    if (!isXmasSeason()) return;
+    document.body.classList.add('xmas');
+
+    // 입사 D+ 옆 크리스마스 카운트다운
+    const bar = document.getElementById('ddayBar');
+    if (bar && !document.getElementById('xmasPill')) {
+        const pill = document.createElement('span');
+        pill.id = 'xmasPill';
+        pill.className = 'dday-text xmas-pill';
+        pill.textContent = xmasPillText(new Date());
+        bar.appendChild(pill);
+    }
+
+    // 갤러리 제목 💕 → 🎄
+    const gt = document.querySelector('.gallery-title');
+    if (gt) gt.textContent = '🎄 어진이';
+
+    renderXmasLights();
+    let lightsTimer = null;
+    window.addEventListener('resize', () => {
+        clearTimeout(lightsTimer);
+        lightsTimer = setTimeout(renderXmasLights, 200);
+    });
+    renderXmasGround();
+
+    // 눈: 움직임 줄이기 설정이면 기본 꺼짐, ❄️ 버튼으로 끄고 켜기 (기억)
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let off = reduce;
+    try { const v = localStorage.getItem('snowOff'); if (v !== null) off = v === '1'; } catch (e) { /* 저장소 막힘 */ }
+    const btn = document.createElement('button');
+    btn.className = 'snow-toggle' + (off ? ' off' : '');
+    btn.setAttribute('aria-label', '눈 내리기 켜기/끄기');
+    btn.textContent = '❄️';
+    btn.addEventListener('click', () => {
+        off = !off;
+        btn.classList.toggle('off', off);
+        try { localStorage.setItem('snowOff', off ? '1' : '0'); } catch (e) { /* 저장소 막힘 */ }
+        if (off) stopSnow(); else startSnow();
+        showToast(off ? '눈을 멈췄어요' : '눈이 내려요 ❄️');
+    });
+    document.body.appendChild(btn);
+    if (!off) startSnow();
+}
+
 async function init() {
     try { updateDday(); } catch (e) { console.warn('D-day 표시 실패:', e); }
+    try { setupXmas(); } catch (e) { console.warn('크리스마스 장식 실패:', e); }
     try { loadPlaces(); } catch (e) { console.warn('장소 로드 실패:', e); }
     try { loadMovies(); } catch (e) { console.warn('영화 로드 실패:', e); }
     try { loadPoems(); } catch (e) { console.warn('시 로드 실패:', e); }
