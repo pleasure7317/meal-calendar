@@ -3521,14 +3521,11 @@ function startSleighRide() {
 
 // 카드 모서리에 걸친 크리스마스 장식 (카드 앞쪽, 작게) — 터치는 그대로 통과
 // deco: 1 트리 2 눈꽃 3 종 4 양말 5 리본볼 6 빨간볼 7 지팡이 8 초록볼 9 줄무늬볼 10 별 11 초록선물 12 빨간선물
+// 왼쪽 위 → 가운데 → 오른쪽 위로 흐르게 3개만 (겹치거나 몰리지 않게)
 const XMAS_CORNERS = [
-    { sel: '.english-card',     img: 3,  size: 30, pos: 'top:-14px;left:-9px',     rot: -16 },
-    { sel: '.english-card',     img: 11, size: 28, pos: 'bottom:-11px;right:-8px', rot: 10, still: true },
-    { sel: '#openMovies',       img: 10, size: 22, pos: 'top:-9px;left:-7px',      rot: -12 },
-    { sel: '#openPoems',        img: 6,  size: 22, pos: 'top:-13px;right:10px',    rot: 0 },
-    { sel: '#openPlaces',       img: 7,  size: 20, pos: 'top:-11px;right:-6px',    rot: 18 },
-    { sel: '.gallery-container', img: 9, size: 28, pos: 'top:-15px;left:22%',      rot: -6 },
-    { sel: '.gallery-container', img: 4, size: 30, pos: 'top:-12px;right:-9px',    rot: 14 },
+    { sel: '.english-card',      img: 3, size: 30, pos: 'top:-14px;left:-9px',               rot: -16 },
+    { sel: '#openPoems',         img: 6, size: 22, pos: 'top:-13px;left:calc(50% - 11px)',  rot: 0 },
+    { sel: '.gallery-container', img: 4, size: 30, pos: 'top:-12px;right:-9px',             rot: 14 },
 ];
 function renderXmasCorners() {
     XMAS_CORNERS.forEach((d, i) => {
