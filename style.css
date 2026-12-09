@@ -3119,6 +3119,27 @@ body.xmas .weather-section { padding-top: 8px; }
     50% { transform: translateY(-2.5px); }
 }
 
+/* 홈 배경 장식: 페이지 전체 높이 (카드 뒤) */
+.xmas-deco {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.xmas-deco img {
+    position: absolute;
+    height: auto;
+    opacity: 0.8;
+    transform: rotate(var(--rot, 0deg));
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
+    animation: xmasDecoSway 4.5s ease-in-out infinite;
+}
+@keyframes xmasDecoSway {
+    0%, 100% { transform: rotate(var(--rot, 0deg)); }
+    50% { transform: rotate(calc(var(--rot, 0deg) + 6deg)); }
+}
+
 /* 고정 배경 별빛 */
 .xmas-sparkles {
     position: fixed;
@@ -3208,5 +3229,5 @@ body.xmas .weather-section { padding-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
     .xl-bulb, .xt-light, .xt-star, .xt-glow, .xt-pink, .xt-halo { animation: none; }
     .xmas-sparkles span { animation: none; opacity: 0.5; }
-    .sl-leg, .sl-shin, .sl-tail, .sl-nose-glow, .sl-spray { animation: none !important; }
+    .sl-leg, .sl-shin, .sl-tail, .sl-nose-glow, .sl-spray, .xmas-deco img { animation: none !important; }
 }
