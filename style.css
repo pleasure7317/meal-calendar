@@ -3119,6 +3119,31 @@ body.xmas .weather-section { padding-top: 8px; }
     50% { transform: translateY(-2.5px); }
 }
 
+/* 카드 테두리에 은은한 전구 (항상 빛남, 천천히 숨쉬듯) */
+body.xmas .english-card,
+body.xmas .links-section .places-row,
+body.xmas .gallery-container { position: relative; }
+body.xmas .english-card::after,
+body.xmas .links-section .places-row::after,
+body.xmas .gallery-container::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: calc(var(--radius) + 3px);
+    border: 2px dotted rgba(255, 226, 150, 0.95);
+    box-shadow: 0 0 10px rgba(255, 214, 120, 0.35), inset 0 0 8px rgba(255, 214, 120, 0.18);
+    filter: drop-shadow(0 0 2px rgba(255, 210, 110, 0.9));
+    pointer-events: none;
+    animation: xmasCardGlow 2.8s ease-in-out infinite;
+}
+body.xmas .links-section .places-row:nth-child(2)::after { animation-delay: -0.9s; }
+body.xmas .links-section .places-row:nth-child(3)::after { animation-delay: -1.8s; }
+body.xmas .gallery-container::after { animation-delay: -1.4s; }
+@keyframes xmasCardGlow {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 0.45; }
+}
+
 /* 페이지 곳곳 무작위 장식 (카드 앞, 반투명) */
 .xmas-scatter {
     position: absolute;
@@ -3229,4 +3254,5 @@ body.xmas .weather-section { padding-top: 8px; }
     .xl-bulb, .xt-light, .xt-star, .xt-glow, .xt-pink, .xt-halo { animation: none; }
     .xmas-sparkles span { animation: none; opacity: 0.5; }
     .sl-leg, .sl-shin, .sl-tail, .sl-nose-glow, .sl-spray, .xmas-scatter img { animation: none !important; }
+    body.xmas .english-card::after, body.xmas .links-section .places-row::after, body.xmas .gallery-container::after { animation: none; }
 }
