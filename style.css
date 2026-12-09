@@ -2968,12 +2968,58 @@ body.xmas .dday-bar { padding-top: 30px; padding-bottom: 86px; }
 }
 .xmas-tree {
     position: absolute;
-    bottom: 4px;
+    bottom: 10px;
     filter: drop-shadow(0 4px 12px rgba(255, 214, 120, 0.3));
 }
 .xmas-tree.left { left: max(3%, 8px); }
 .xmas-tree.right { right: max(5%, 12px); }
 .xmas-tree svg { display: block; }
+
+/* 눈 바닥 */
+.xmas-snowfloor {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    width: 100%;
+    height: 26px;
+    filter: drop-shadow(0 -2px 6px rgba(255, 255, 255, 0.35));
+}
+
+/* 트리 사이: 루돌프 · 산타 · 선물 · 눈사람 */
+.xmas-scene {
+    position: absolute;
+    left: 22%;
+    right: 18%;
+    bottom: 11px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+}
+.xs-item { position: relative; display: block; }
+.xs-item img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18)); }
+.xs-deer { width: 52px; animation: xmasBob 2.8s ease-in-out infinite; }
+.xs-santa { width: 54px; animation: xmasBob 3.2s ease-in-out infinite 0.4s; }
+.xs-gift { width: 28px; margin-bottom: 1px; }
+.xs-snowman { width: 46px; }
+/* 루돌프 빨간 코 (반짝) */
+.xs-nose {
+    position: absolute;
+    left: 6.5%;
+    top: 29%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff3b3b;
+    box-shadow: 0 0 6px 2px rgba(255, 70, 70, 0.75);
+    animation: xmasNose 1.6s ease-in-out infinite;
+}
+@keyframes xmasNose {
+    0%, 100% { opacity: 1; box-shadow: 0 0 7px 3px rgba(255, 70, 70, 0.8); }
+    50% { opacity: 0.75; box-shadow: 0 0 2px 1px rgba(255, 70, 70, 0.4); }
+}
+@keyframes xmasBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
 
 /* 고정 배경 별빛 */
 .xmas-sparkles {
@@ -3057,4 +3103,5 @@ body.xmas .dday-bar { padding-top: 30px; padding-bottom: 86px; }
 @media (prefers-reduced-motion: reduce) {
     .xl-bulb, .xt-light, .xt-star, .xt-glow { animation: none; }
     .xmas-sparkles span { animation: none; opacity: 0.5; }
+    .xs-deer, .xs-santa, .xs-nose { animation: none; }
 }

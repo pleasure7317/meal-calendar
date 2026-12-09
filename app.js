@@ -3427,8 +3427,19 @@ function renderXmasTrees() {
     bg.id = 'xmasBg';
     bg.className = 'xmas-bg';
     bg.setAttribute('aria-hidden', 'true');
-    bg.innerHTML = `<div class="xmas-tree left">${xmasTreeSvg(62, 80, 1)}</div>`
-        + `<div class="xmas-tree right">${xmasTreeSvg(51, 66, 2)}</div>`;
+    // 눈 바닥 위에 트리 · 루돌프 · 산타 · 선물 · 눈사람
+    bg.innerHTML = `<svg class="xmas-snowfloor" viewBox="0 0 400 40" preserveAspectRatio="none">`
+        + `<path d="M0 16 Q40 6 90 12 T190 10 T300 13 T400 9 L400 40 L0 40 Z" fill="#ffffff" fill-opacity="0.92"/>`
+        + `<path d="M0 24 Q70 16 150 22 T310 20 T400 22 L400 40 L0 40 Z" fill="#eef3f9"/>`
+        + `</svg>`
+        + `<div class="xmas-tree left">${xmasTreeSvg(62, 80, 1)}</div>`
+        + `<div class="xmas-tree right">${xmasTreeSvg(51, 66, 2)}</div>`
+        + `<div class="xmas-scene">`
+        +   `<span class="xs-item xs-deer"><img src="xmas/deer.png" alt=""><i class="xs-nose"></i></span>`
+        +   `<span class="xs-item xs-santa"><img src="xmas/santa.png" alt=""></span>`
+        +   `<span class="xs-item xs-gift"><img src="xmas/gift.png" alt=""></span>`
+        +   `<span class="xs-item xs-snowman"><img src="xmas/snowman.png" alt=""></span>`
+        + `</div>`;
     document.body.prepend(bg);
 
     // 화면 곳곳에 은은하게 반짝이는 별빛 (고정 배경)
