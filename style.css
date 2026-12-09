@@ -2955,13 +2955,14 @@ body.xmas::before {
     opacity: 0.42;
 }
 
-body.xmas .dday-bar { padding-top: 30px; }
+/* D-day와 날씨 사이에 트리 자리 (트리 높이만큼 벌림) */
+body.xmas .dday-bar { padding-top: 30px; padding-bottom: 86px; }
 
 /* 카드 뒤 배경 층: 위쪽 양옆 트리 (레이아웃에 영향 없음) */
 .xmas-bg {
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 124px;
+    height: 142px;
     z-index: -1;
     pointer-events: none;
 }

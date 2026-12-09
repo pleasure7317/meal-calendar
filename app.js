@@ -3427,8 +3427,8 @@ function renderXmasTrees() {
     bg.id = 'xmasBg';
     bg.className = 'xmas-bg';
     bg.setAttribute('aria-hidden', 'true');
-    bg.innerHTML = `<div class="xmas-tree left">${xmasTreeSvg(74, 96, 1)}</div>`
-        + `<div class="xmas-tree right">${xmasTreeSvg(60, 78, 2)}</div>`;
+    bg.innerHTML = `<div class="xmas-tree left">${xmasTreeSvg(62, 80, 1)}</div>`
+        + `<div class="xmas-tree right">${xmasTreeSvg(51, 66, 2)}</div>`;
     document.body.prepend(bg);
 
     // 화면 곳곳에 은은하게 반짝이는 별빛 (고정 배경)
