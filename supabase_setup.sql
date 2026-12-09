@@ -84,3 +84,16 @@ ALTER TABLE poems ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "public_all_poems" ON poems;
 CREATE POLICY "public_all_poems" ON poems FOR ALL USING (true) WITH CHECK (true);
 ALTER TABLE poems ADD COLUMN IF NOT EXISTS post_date DATE;
+
+-- 함께 본 영화 (포스터 모음)
+CREATE TABLE IF NOT EXISTS movies (
+  id SERIAL PRIMARY KEY,
+  title TEXT,
+  poster TEXT,
+  thumb TEXT,
+  watch_date DATE,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+ALTER TABLE movies ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "public_all_movies" ON movies;
+CREATE POLICY "public_all_movies" ON movies FOR ALL USING (true) WITH CHECK (true);

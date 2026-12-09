@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>eojin.today</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261103b">
+    <link rel="stylesheet" href="style.css?v=20261209b">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script>
 </head>
@@ -53,6 +53,12 @@
             <div class="weather-hours" id="weatherHours">
                 <p class="weather-loading">날씨를 불러오는 중...</p>
             </div>
+            <button class="places-row" id="openMovies">
+                <span class="places-row-icon">🎬</span>
+                <span class="places-row-title">함께 본 영화</span>
+                <span class="places-row-count" id="moviesCount"></span>
+                <span class="places-row-arrow">›</span>
+            </button>
             <button class="places-row" id="openPoems">
                 <span class="places-row-icon">📖</span>
                 <span class="places-row-title">너를 위한 시</span>
@@ -114,6 +120,61 @@
             <button class="pa-btn edit" id="paEdit">✏️ 편집하기</button>
             <button class="pa-btn del" id="paDelete">🗑️ 삭제하기</button>
             <button class="pa-btn cancel" id="paCancel">취소</button>
+        </div>
+    </div>
+
+    <!-- 함께 본 영화: 포스터 모음 (최근 본 날짜가 위) -->
+    <div class="poems-overlay" id="moviesOverlay">
+        <div class="poems-header">
+            <button class="places-hbtn" id="moviesClose" aria-label="닫기">✕</button>
+            <h3 class="places-htitle poems-htitle">🎬 함께 본 영화</h3>
+            <button class="places-hbtn add icon" id="movieAddBtn" aria-label="영화 추가">+</button>
+        </div>
+        <div class="poems-list" id="moviesList"></div>
+    </div>
+
+    <!-- 포스터 크게 보기 -->
+    <div class="modal-overlay movie-view-overlay" id="movieViewOverlay">
+        <div class="movie-view">
+            <button class="modal-close" id="mvClose">✕</button>
+            <img id="mvPoster" alt="">
+            <div class="mv-meta">
+                <b id="mvTitle"></b>
+                <span id="mvDate"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 영화 길게 누르면 뜨는 메뉴 -->
+    <div class="modal-overlay movie-action-overlay" id="movieActionOverlay">
+        <div class="modal photo-action-modal">
+            <button class="pa-btn edit" id="moaEdit">✏️ 편집하기</button>
+            <button class="pa-btn del" id="moaDelete">🗑️ 삭제하기</button>
+            <button class="pa-btn cancel" id="moaCancel">취소</button>
+        </div>
+    </div>
+
+    <!-- 영화 추가/편집 -->
+    <div class="modal-overlay movie-edit-overlay" id="movieEditOverlay">
+        <div class="modal movie-edit-modal">
+            <button class="modal-close" id="movieEditClose">✕</button>
+            <h3 class="register-title" id="meTitle">🎬 영화 추가</h3>
+            <div class="register-step">
+                <label class="register-label">포스터</label>
+                <button type="button" class="me-poster-pick" id="mePosterPick"></button>
+                <input type="file" id="meFile" accept="image/*" hidden>
+            </div>
+            <div class="register-step">
+                <label class="register-label">본 날짜</label>
+                <input type="date" id="meDateInput" class="period-input poem-date-input">
+            </div>
+            <div class="register-step">
+                <label class="register-label">영화 제목 <span class="po-optional">(선택)</span></label>
+                <input type="text" id="meTitleInput" class="pu-loc-input" placeholder="예: 비포 선라이즈" maxlength="50">
+            </div>
+            <div class="pu-actions">
+                <button class="btn-primary" id="meSave">저장하기</button>
+            </div>
         </div>
     </div>
 
@@ -379,6 +440,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=20261209a"></script>
+    <script src="app.js?v=20261209b"></script>
 </body>
 </html>

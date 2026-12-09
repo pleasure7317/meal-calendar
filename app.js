@@ -2875,6 +2875,254 @@ async function deletePlace(id) {
     if (eo) eo.addEventListener('click', e => { if (e.target === eo) closePlaceEdit(); });
 })();
 
+// ==================== 함께 본 영화 (포스터 모음) ====================
+let _movies = [];
+let _moviesLoaded = false;
+let _movieActionId = null;
+let _movieEdit = { id: null, poster: null, thumb: null };
+
+function movieDate(m) {
+    if (m.watch_date) return String(m.watch_date).slice(0, 10);
+    const d = new Date(m.created_at);
+    return isNaN(d) ? '' : getMealKey(d);
+}
+function sortMovies() {
+    _movies.sort((a, b) => movieDate(b).localeCompare(movieDate(a))
+        || String(b.created_at || '').localeCompare(String(a.created_at || '')));
+}
+function updateMoviesCount() {
+    const el = document.getElementById('moviesCount');
+    if (el) el.textContent = _movies.length ? `${_movies.length}편` : '';
+}
+
+// 목록은 작은 포스터(thumb)만 받고, 크게 볼 때 원본을 따로 받음
+async function loadMovies() {
+    if (!sb) return _movies;
+    try {
+        const { data, error } = await sb.from('movies')
+            .select('id,title,thumb,watch_date,created_at')
+            .order('created_at', { ascending: false });
+        if (error) throw error;
+        _movies = data || [];
+        sortMovies();
+        _moviesLoaded = true;
+        updateMoviesCount();
+    } catch (e) {
+        console.warn('영화 로드 실패:', e);
+        _moviesLoaded = false;
+    }
+    return _movies;
+}
+
+// 짧게 누르기 / 길게 누르기(550ms) 구분
+function bindPress(el, onLong, onClick) {
+    let timer = null, longPressed = false, sx = 0, sy = 0;
+    const start = (x, y) => {
+        longPressed = false; sx = x; sy = y;
+        timer = setTimeout(() => {
+            timer = null;
+            longPressed = true;
+            if (navigator.vibrate) navigator.vibrate(30);
+            onLong();
+        }, 550);
+    };
+    const cancel = () => { if (timer) { clearTimeout(timer); timer = null; } };
+    el.addEventListener('touchstart', e => start(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    el.addEventListener('touchmove', e => {
+        if (Math.abs(e.touches[0].clientX - sx) > 10 || Math.abs(e.touches[0].clientY - sy) > 10) cancel();
+    }, { passive: true });
+    el.addEventListener('touchend', cancel);
+    el.addEventListener('touchcancel', cancel);
+    el.addEventListener('mousedown', e => start(e.clientX, e.clientY));
+    el.addEventListener('mouseup', cancel);
+    el.addEventListener('mouseleave', cancel);
+    el.addEventListener('contextmenu', e => e.preventDefault());
+    el.addEventListener('click', () => {
+        if (longPressed) { longPressed = false; return; }
+        onClick();
+    });
+}
+
+function renderMovies() {
+    const list = document.getElementById('moviesList');
+    if (!list) return;
+    if (!_moviesLoaded && !_movies.length) {
+        list.innerHTML = '<p class="poems-empty">영화를 불러오지 못했어요.<br>Supabase에 <b>movies</b> 테이블이 있는지 확인해 주세요.</p>';
+        return;
+    }
+    if (!_movies.length) {
+        list.innerHTML = '<p class="poems-empty">아직 담긴 영화가 없어요.<br>오른쪽 위 <b>+</b>로 포스터를 넣어 보세요.</p>';
+        return;
+    }
+    list.innerHTML = '<div class="movie-grid">' + _movies.map(m => `
+        <button class="movie-tile" data-id="${m.id}">
+            <span class="mt-poster">${m.thumb ? `<img src="${m.thumb}" alt="" loading="lazy">` : '<span class="mt-noposter">🎬</span>'}</span>
+            ${m.title ? `<span class="mt-title">${escapeHtml(m.title)}</span>` : ''}
+            <span class="mt-date">${movieDate(m).replace(/-/g, '.')}</span>
+        </button>`).join('') + '</div>';
+    list.querySelectorAll('.movie-tile').forEach(el => {
+        const id = el.dataset.id;
+        bindPress(el, () => openMovieActions(id), () => openMovieView(id));
+    });
+}
+
+async function openMovies() {
+    const ov = document.getElementById('moviesOverlay');
+    if (!ov) return;
+    if (!ov.classList.contains('show')) lockBodyScroll();
+    ov.classList.add('show');
+    ov.scrollTop = 0;
+    if (!_movies.length) document.getElementById('moviesList').innerHTML = '<p class="poems-empty">불러오는 중…</p>';
+    else renderMovies();
+    await loadMovies();
+    renderMovies();
+}
+function closeMovies() {
+    const ov = document.getElementById('moviesOverlay');
+    if (ov.classList.contains('show')) { ov.classList.remove('show'); unlockBodyScroll(); }
+}
+
+async function fetchMoviePoster(id) {
+    try {
+        const { data, error } = await sb.from('movies').select('poster').eq('id', id).single();
+        if (error) throw error;
+        return data && data.poster;
+    } catch (e) {
+        return null;
+    }
+}
+
+async function openMovieView(id) {
+    const m = _movies.find(x => String(x.id) === String(id));
+    if (!m) return;
+    const img = document.getElementById('mvPoster');
+    img.src = m.thumb || '';
+    document.getElementById('mvTitle').textContent = m.title || '';
+    document.getElementById('mvTitle').style.display = m.title ? '' : 'none';
+    document.getElementById('mvDate').textContent = movieDate(m).replace(/-/g, '.');
+    document.getElementById('movieViewOverlay').classList.add('show');
+    const full = await fetchMoviePoster(m.id);
+    if (full && document.getElementById('movieViewOverlay').classList.contains('show')) img.src = full;
+}
+function closeMovieView() {
+    document.getElementById('movieViewOverlay').classList.remove('show');
+}
+
+function openMovieActions(id) {
+    _movieActionId = id;
+    document.getElementById('movieActionOverlay').classList.add('show');
+}
+function closeMovieActions() {
+    _movieActionId = null;
+    document.getElementById('movieActionOverlay').classList.remove('show');
+}
+
+function renderMoviePosterPick() {
+    const box = document.getElementById('mePosterPick');
+    const src = _movieEdit.poster || _movieEdit.thumb;
+    box.classList.toggle('has', !!src);
+    box.innerHTML = src
+        ? `<img src="${src}" alt=""><span class="me-change">포스터 바꾸기</span>`
+        : '<span class="me-plus">+</span><span class="me-hint">포스터 사진 넣기</span>';
+}
+
+async function openMovieEdit(id) {
+    const m = id != null ? _movies.find(x => String(x.id) === String(id)) : null;
+    _movieEdit = { id: m ? m.id : null, poster: null, thumb: m ? m.thumb : null, changed: false };
+    document.getElementById('meTitle').textContent = m ? '✏️ 영화 편집' : '🎬 영화 추가';
+    document.getElementById('meTitleInput').value = m ? (m.title || '') : '';
+    document.getElementById('meDateInput').value = m ? movieDate(m) : getMealKey(new Date());
+    document.getElementById('meFile').value = '';
+    renderMoviePosterPick();
+    document.getElementById('movieEditOverlay').classList.add('show');
+}
+function closeMovieEdit() {
+    document.getElementById('movieEditOverlay').classList.remove('show');
+}
+
+async function onMoviePosterPicked(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+        const poster = await resizeImageFile(file, 1000, 0.85);
+        const thumb = await makeThumbFromDataUrl(poster, 360, 0.78);
+        _movieEdit.poster = poster;
+        _movieEdit.thumb = thumb;
+        _movieEdit.changed = true;
+        renderMoviePosterPick();
+    } catch (err) {
+        showToast('사진을 불러오지 못했어요 😢');
+    }
+}
+
+async function saveMovie() {
+    const isEdit = _movieEdit.id != null;
+    if (!isEdit && !_movieEdit.poster) { showToast('포스터 사진을 넣어 주세요'); return; }
+    if (!sb) { showToast('저장소에 연결할 수 없어요'); return; }
+    const row = {
+        title: document.getElementById('meTitleInput').value.trim(),
+        watch_date: document.getElementById('meDateInput').value || getMealKey(new Date()),
+    };
+    if (_movieEdit.changed) { row.poster = _movieEdit.poster; row.thumb = _movieEdit.thumb; }
+    const btn = document.getElementById('meSave');
+    btn.disabled = true;
+    try {
+        const q = isEdit
+            ? sb.from('movies').update(row).eq('id', _movieEdit.id)
+            : sb.from('movies').insert(row);
+        const { data, error } = await q.select('id,title,thumb,watch_date,created_at').single();
+        if (error) throw error;
+        if (isEdit) _movies = _movies.map(m => String(m.id) === String(data.id) ? data : m);
+        else _movies.push(data);
+        sortMovies();
+        _moviesLoaded = true;
+        updateMoviesCount();
+        closeMovieEdit();
+        renderMovies();
+        showToast(isEdit ? '영화를 수정했어요 ✏️' : '영화를 담았어요 🎬');
+    } catch (err) {
+        console.warn('영화 저장 실패:', err);
+        showToast('저장에 실패했어요 😢');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function deleteMovie(id) {
+    const m = _movies.find(x => String(x.id) === String(id));
+    if (!m || !sb) return;
+    if (!confirm(m.title ? `'${m.title}'을(를) 삭제할까요?` : '이 영화를 삭제할까요?')) return;
+    try {
+        const { error } = await sb.from('movies').delete().eq('id', id);
+        if (error) throw error;
+        _movies = _movies.filter(x => String(x.id) !== String(id));
+        updateMoviesCount();
+        renderMovies();
+        showToast('삭제했어요');
+    } catch (err) {
+        showToast('삭제에 실패했어요 😢');
+    }
+}
+
+(function setupMovies() {
+    const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    on('openMovies', 'click', openMovies);
+    on('moviesClose', 'click', closeMovies);
+    on('movieAddBtn', 'click', () => openMovieEdit(null));
+    on('movieEditClose', 'click', closeMovieEdit);
+    on('mePosterPick', 'click', () => document.getElementById('meFile').click());
+    on('meFile', 'change', onMoviePosterPicked);
+    on('meSave', 'click', saveMovie);
+    on('mvClose', 'click', closeMovieView);
+    on('moaEdit', 'click', () => { const id = _movieActionId; closeMovieActions(); if (id != null) openMovieEdit(id); });
+    on('moaDelete', 'click', () => { const id = _movieActionId; closeMovieActions(); if (id != null) deleteMovie(id); });
+    on('moaCancel', 'click', closeMovieActions);
+    ['movieActionOverlay', 'movieEditOverlay', 'movieViewOverlay'].forEach(oid => {
+        const ov = document.getElementById(oid);
+        if (ov) ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('show'); });
+    });
+})();
+
 // ==================== 너를 위한 시 (시·문구 모음) ====================
 let _poems = [];
 let _poemsLoaded = false;
@@ -3108,6 +3356,7 @@ async function deletePoem(id) {
 async function init() {
     try { updateDday(); } catch (e) { console.warn('D-day 표시 실패:', e); }
     try { loadPlaces(); } catch (e) { console.warn('장소 로드 실패:', e); }
+    try { loadMovies(); } catch (e) { console.warn('영화 로드 실패:', e); }
     try { loadPoems(); } catch (e) { console.warn('시 로드 실패:', e); }
     try { preloadNaverMap(); } catch (e) { /* 지도 미리 받기 실패해도 열 때 다시 시도 */ }
     try { updateEnglishPhrase(); } catch (e) { console.warn('영어 구문 표시 실패:', e); }
